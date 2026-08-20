@@ -3,56 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>HRMS — Enterprise Dashboard</title>
+  <title>HRMS — Human Resource Management System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-primary: #FFFFFF;
-      --bg-secondary: #F8FAFC;
+      --primary: #7C3AED;
+      --primary-hover: #6D28D9;
+      --primary-light: #F3E8FF;
+      --secondary-bg: #F3F4F6;
       --card-bg: #FFFFFF;
-      --border-color: #E2E8F0;
-      --text-primary: #0F172A;
-      --text-secondary: #64748B;
-      --accent-blue: #0284C7;
-      --accent-blue-light: #F0F9FF;
-      --accent-blue-hover: #0369A1;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
       --success: #10B981;
-      --success-light: #ECFDF5;
+      --success-bg: #D1FAE5;
       --warning: #F59E0B;
-      --warning-light: #FFFBEB;
+      --warning-bg: #FEF3C7;
       --danger: #EF4444;
-      --danger-light: #FEF2F2;
-      --purple: #8B5CF6;
-      --purple-light: #F5F3FF;
+      --danger-bg: #FEE2E2;
+      --card-radius: 16px;
+      --btn-radius: 10px;
       --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-      --radius: 8px;
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
+      background-color: var(--secondary-bg);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
     /* Top Navigation Header */
-    .top-header {
-      background: var(--bg-primary);
+    header {
+      background: var(--card-bg);
       border-bottom: 1px solid var(--border-color);
-      height: 64px;
-      padding: 0 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 40;
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .header-left {
@@ -64,7 +63,7 @@
     .menu-toggle {
       background: none;
       border: none;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 1.25rem;
       cursor: pointer;
       display: none;
@@ -78,106 +77,83 @@
       text-decoration: none;
     }
 
-    .logo-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .brand-title-group {
       display: flex;
       flex-direction: column;
     }
 
     .brand-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
       line-height: 1.2;
+      letter-spacing: -0.3px;
     }
 
     .brand-subtitle {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
+      font-size: 0.7rem;
+      color: var(--text-muted);
       font-weight: 500;
-    }
-
-    /* Service Switcher */
-    .service-switcher {
-      display: flex;
-      background: #F1F5F9;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 2px;
-      margin-left: 1.5rem;
-    }
-
-    .switcher-btn {
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .switcher-btn.active {
-      background: var(--accent-blue);
-      color: #FFFFFF;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    }
-
-    .switcher-btn.inactive {
-      color: var(--text-secondary);
-      background: transparent;
-    }
-
-    .switcher-btn.inactive:hover {
-      color: var(--text-primary);
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
-    .header-icon-btn {
+    .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-color);
-      background: var(--bg-primary);
-      color: var(--text-secondary);
+      background: var(--card-bg);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      font-size: 0.95rem;
       transition: all 0.2s;
     }
 
-    .header-icon-btn:hover {
-      background: var(--bg-secondary);
-      color: var(--text-primary);
+    .icon-btn:hover {
+      background: var(--secondary-bg);
+      color: var(--text-main);
     }
 
-    .user-profile {
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .user-avatar-btn {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 4px 8px;
-      border-radius: 8px;
+      padding: 3px 6px;
+      border-radius: 20px;
       cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .user-avatar-btn:hover {
+      background: var(--secondary-bg);
     }
 
     .avatar-circle {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: var(--accent-blue-light);
-      color: var(--accent-blue);
+      background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+      color: #FFFFFF;
       font-weight: 700;
       font-size: 0.8rem;
       display: flex;
@@ -187,8 +163,8 @@
 
     .user-name {
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-weight: 700;
+      color: var(--text-main);
     }
 
     /* App Layout */
@@ -197,10 +173,10 @@
       flex: 1;
     }
 
-    /* Sidebar */
+    /* Left Sidebar Navigation (12 Modules) */
     .sidebar {
-      width: 240px;
-      background: var(--bg-primary);
+      width: 250px;
+      background: var(--card-bg);
       border-right: 1px solid var(--border-color);
       padding: 1.25rem 0.75rem;
       display: flex;
@@ -214,450 +190,834 @@
       align-items: center;
       gap: 0.75rem;
       padding: 0.65rem 0.85rem;
-      border-radius: 6px;
-      color: var(--text-secondary);
+      border-radius: 10px;
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: all 0.15s;
     }
 
     .nav-link:hover {
-      background: var(--bg-secondary);
-      color: var(--text-primary);
+      background: var(--secondary-bg);
+      color: var(--text-main);
     }
 
     .nav-link.active {
-      background: var(--accent-blue-light);
-      color: var(--accent-blue);
-      font-weight: 600;
-      border-left: 3px solid var(--accent-blue);
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
+    }
+
+    .nav-link.active .nav-icon {
+      color: #FFFFFF;
     }
 
     .nav-icon {
       font-size: 1rem;
+      width: 20px;
+      text-align: center;
     }
 
-    /* Main Area */
-    .main-content {
+    /* Main Content Container */
+    .main-container {
       flex: 1;
-      padding: 1.75rem 2rem;
-      max-width: 1300px;
+      padding: 1.5rem 2rem;
+      max-width: 1320px;
       width: 100%;
+      margin: 0 auto;
     }
 
-    /* Dashboard Header */
-    .page-header {
+    /* Error Alert Banner */
+    .error-banner {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--btn-radius);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
       margin-bottom: 1.5rem;
     }
 
-    .page-title {
-      font-size: 1.4rem;
+    .error-banner button {
+      background: var(--danger);
+      color: #FFFFFF;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.3px;
     }
 
-    .page-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-top: 0.2rem;
-    }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .stat-card {
+    /* Employee Workspace Banner */
+    .employee-banner {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 1.25rem;
+      border-radius: var(--card-radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       box-shadow: var(--shadow-sm);
     }
 
-    .stat-head {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+    .banner-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.25rem;
     }
 
-    .stat-val {
-      font-size: 1.75rem;
+    .banner-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.4px;
+    }
+
+    .banner-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    .banner-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-pill {
+      text-align: center;
+      padding: 0.5rem 1rem;
+      background: var(--secondary-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      min-width: 80px;
+    }
+
+    .stat-pill .num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-pill .lbl {
+      font-size: 0.68rem;
       font-weight: 700;
-      color: var(--text-primary);
-      margin: 0.35rem 0 0.15rem 0;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
 
-    .stat-desc {
+    /* 6 Quick Action Cards */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 120px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .card-arrow {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .quick-card:hover .card-arrow {
+      transform: translateX(4px);
+      color: var(--primary);
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-status {
       font-size: 0.75rem;
-      color: var(--text-secondary);
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
-    /* Section Cards */
+    /* Dashboard Layout Grids */
+    .dashboard-two-col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-two-col { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: -250px;
+        top: 64px;
+        bottom: 0;
+        z-index: 30;
+      }
+      .sidebar.open { transform: translateX(250px); }
+      .menu-toggle { display: block; }
+    }
+
     .card-panel {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius);
+      border-radius: var(--card-radius);
       padding: 1.5rem;
       margin-bottom: 1.5rem;
       box-shadow: var(--shadow-sm);
     }
 
-    .card-panel-header {
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1rem;
     }
 
-    .card-panel-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    /* Quick Actions Row */
-    .action-btns-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-
-    .btn {
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .btn-blue {
-      background: var(--accent-blue);
-      color: #FFFFFF;
-    }
-
-    .btn-blue:hover {
-      background: var(--accent-blue-hover);
-    }
-
-    .btn-outline {
-      background: var(--bg-primary);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-secondary);
-    }
-
-    .btn-danger {
-      background: var(--danger-light);
-      color: var(--danger);
-      border-color: rgba(239,68,68,0.2);
-    }
-
-    .btn-success {
-      background: var(--success-light);
-      color: var(--success);
-      border-color: rgba(16,185,129,0.2);
-    }
-
-    /* Tables */
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.85rem;
-    }
-
-    th {
-      background: var(--bg-secondary);
-      color: var(--text-secondary);
-      padding: 0.75rem 1rem;
-      font-weight: 600;
-      font-size: 0.75rem;
+    .card-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border-bottom: 1px solid var(--border-color);
+      letter-spacing: 0.6px;
     }
 
-    td {
+    .card-title-lg {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Today Checklist */
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--border-color);
-      color: var(--text-primary);
+      background: var(--secondary-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
     }
 
-    tr:last-child td {
-      border-bottom: none;
+    .checklist-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
 
     .status-badge {
       padding: 3px 10px;
       border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       display: inline-block;
     }
 
-    .status-badge.green { background: var(--success-light); color: var(--success); }
-    .status-badge.amber { background: var(--warning-light); color: var(--warning); }
-    .status-badge.purple { background: var(--purple-light); color: var(--purple); }
-    .status-badge.red { background: var(--danger-light); color: var(--danger); }
+    .status-badge.purple { background: var(--primary-light); color: var(--primary); }
+    .status-badge.green { background: var(--success-bg); color: var(--success); }
+    .status-badge.orange { background: var(--warning-bg); color: var(--warning); }
+    .status-badge.gray { background: #E5E7EB; color: #4B5563; }
 
-    /* Grid Layouts */
-    .dashboard-two-col {
+    /* Attendance & EOD Boxes */
+    .stats-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1rem 0;
+      background: var(--secondary-bg);
+      padding: 1rem;
+      border-radius: 10px;
     }
 
-    @media (max-width: 900px) {
-      .dashboard-two-col { grid-template-columns: 1fr; }
-      .sidebar {
-        position: fixed;
-        left: -240px;
-        top: 64px;
-        bottom: 0;
-        z-index: 30;
-      }
-      .sidebar.open { transform: translateX(240px); }
-      .menu-toggle { display: block; }
+    .stat-box .lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-box .val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--btn-radius);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--btn-radius);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-bg);
+    }
+
+    /* Task Stats */
+    .task-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .task-stat-box {
+      background: var(--secondary-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .task-stat-box .val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Modals System */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Profile Settings Modal Sidebar Layout */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.5rem;
+      min-height: 440px;
+    }
+
+    .profile-sidebar {
+      border-right: 1px solid var(--border-color);
+      padding-right: 1rem;
+    }
+
+    .user-mini-card {
+      text-align: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .user-mini-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.5rem auto;
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      background: var(--secondary-bg);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 46%;
+    }
+
+    .tab-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--btn-radius);
+      border: 1px solid var(--border-color);
+      background: var(--secondary-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--secondary-bg);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .profile-layout { grid-template-columns: 1fr; }
+      .profile-sidebar { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Header -->
-  <header class="top-header">
+  <!-- Error Alert Banner -->
+  <div id="errorBanner" class="error-banner" style="display: none;">
+    <span>⚠️ Failed to load latest dashboard data. Please refresh once.</span>
+    <button onclick="loadDashboard()">Retry / Refresh</button>
+  </div>
+
+  <!-- Top Header Navigation -->
+  <header>
     <div class="header-left">
       <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-      
       <a href="#" class="brand-box">
-        <div class="logo-container">
-          <!-- HRMS Logo: Gear + Person icon -->
-          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="8" fill="#0284C7"/>
-            <path d="M20 11C20.55 11 21 11.45 21 12V13.1C21.8 13.3 22.5 13.6 23.2 14.1L24.1 13.3C24.5 12.9 25.1 12.9 25.5 13.3L26.7 14.5C27.1 14.9 27.1 15.5 26.7 15.9L25.9 16.8C26.4 17.5 26.7 18.2 26.9 19H28C28.55 19 29 19.45 29 20V21.7C29 22.25 28.55 22.7 28 22.7H26.9C26.7 23.5 26.4 24.2 25.9 24.9L26.7 25.8C27.1 26.2 27.1 26.8 26.7 27.2L25.5 28.4C25.1 28.8 24.5 28.8 24.1 28.4L23.2 27.6C22.5 28.1 21.8 28.4 21 28.6V29.7C21 30.25 20.55 30.7 20 30.7H18.3C17.75 30.7 17.3 30.25 17.3 29.7V28.6C16.5 28.4 15.8 28.1 15.1 27.6L14.2 28.4C13.8 28.8 13.2 28.8 12.8 28.4L11.6 27.2C11.2 26.8 11.2 26.2 11.6 25.8L12.4 24.9C11.9 24.2 11.6 23.5 11.4 22.7H10.3C9.75 22.7 9.3 22.25 9.3 21.7V20C9.3 19.45 9.75 19 10.3 19H11.4C11.6 18.2 11.9 17.5 12.4 16.8L11.6 15.9C11.2 15.5 11.2 14.9 11.6 14.5L12.8 13.3C13.2 12.9 13.8 12.9 14.2 13.3L15.1 14.1C15.8 13.6 16.5 13.3 17.3 13.1V12C17.3 11.45 17.75 11 18.3 11H20Z" fill="#FFFFFF" opacity="0.3"/>
-            <circle cx="20" cy="17" r="4.5" fill="#FFFFFF"/>
-            <path d="M13 27C13 23.5 16 22 20 22C24 22 27 23.5 27 27" fill="#FFFFFF"/>
-          </svg>
-        </div>
+        <!-- HRMS Logo: Gear + Person Silhouette -->
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#7C3AED"/>
+          <path d="M20 11C20.55 11 21 11.45 21 12V13.1C21.8 13.3 22.5 13.6 23.2 14.1L24.1 13.3C24.5 12.9 25.1 12.9 25.5 13.3L26.7 14.5C27.1 14.9 27.1 15.5 26.7 15.9L25.9 16.8C26.4 17.5 26.7 18.2 26.9 19H28C28.55 19 29 19.45 29 20V21.7C29 22.25 28.55 22.7 28 22.7H26.9C26.7 23.5 26.4 24.2 25.9 24.9L26.7 25.8C27.1 26.2 27.1 26.8 26.7 27.2L25.5 28.4C25.1 28.8 24.5 28.8 24.1 28.4L23.2 27.6C22.5 28.1 21.8 28.4 21 28.6V29.7C21 30.25 20.55 30.7 20 30.7H18.3C17.75 30.7 17.3 30.25 17.3 29.7V28.6C16.5 28.4 15.8 28.1 15.1 27.6L14.2 28.4C13.8 28.8 13.2 28.8 12.8 28.4L11.6 27.2C11.2 26.8 11.2 26.2 11.6 25.8L12.4 24.9C11.9 24.2 11.6 23.5 11.4 22.7H10.3C9.75 22.7 9.3 22.25 9.3 21.7V20C9.3 19.45 9.75 19 10.3 19H11.4C11.6 18.2 11.9 17.5 12.4 16.8L11.6 15.9C11.2 15.5 11.2 14.9 11.6 14.5L12.8 13.3C13.2 12.9 13.8 12.9 14.2 13.3L15.1 14.1C15.8 13.6 16.5 13.3 17.3 13.1V12C17.3 11.45 17.75 11 18.3 11H20Z" fill="#FFFFFF" opacity="0.35"/>
+          <circle cx="20" cy="17" r="4.5" fill="#FFFFFF"/>
+          <path d="M13 27C13 23.5 16 22 20 22C24 22 27 23.5 27 27" fill="#FFFFFF"/>
+        </svg>
         <div class="brand-title-group">
           <span class="brand-title">HRMS</span>
           <span class="brand-subtitle">Human Resource Management System</span>
         </div>
       </a>
-
-      <!-- Service Switcher -->
-      <div class="service-switcher">
-        <a href="http://127.0.0.1:5000/" class="switcher-btn inactive">CRM (SalesFlow)</a>
-        <button class="switcher-btn active">HRMS</button>
-      </div>
     </div>
 
     <div class="header-right">
-      <button class="header-icon-btn" title="Notifications">🔔</button>
-      <div class="user-profile">
-        <div class="avatar-circle">AD</div>
-        <span class="user-name">Admin</span>
-        <span style="font-size:0.7rem; color:var(--text-secondary)">▼</span>
+      <button class="icon-btn" title="Theme">☀️</button>
+      <button class="icon-btn" onclick="openModal('announcementsModal')" title="Notifications">🔔</button>
+      <button class="icon-btn" onclick="openModal('tasksModal')" title="Messages">💬</button>
+
+      <div class="status-indicator">
+        <span>●</span> Active
+      </div>
+
+      <div class="user-avatar-btn" onclick="openModal('profileModal')" title="Profile Settings">
+        <div class="avatar-circle">MJ</div>
+        <span class="user-name">Mathew Jacob</span>
+        <span style="font-size:0.7rem; color:var(--text-muted)">▼</span>
       </div>
     </div>
   </header>
 
   <div class="app-layout">
-    <!-- Light Sidebar Navigation -->
+    <!-- Left Sidebar Navigation (12 Items) -->
     <aside class="sidebar" id="sidebar">
-      <a href="#dashboard" class="nav-link active">
-        <span class="nav-icon">📊</span> Dashboard
-      </a>
-      <a href="#employees" class="nav-link">
-        <span class="nav-icon">👥</span> Employees
-      </a>
-      <a href="#mappings" class="nav-link">
-        <span class="nav-icon">🔗</span> Mappings
-      </a>
-      <a href="#commissions" class="nav-link">
-        <span class="nav-icon">💰</span> Commissions
-      </a>
-      <a href="#quarantine" class="nav-link">
-        <span class="nav-icon">🚨</span> Quarantine
-      </a>
-      <a href="#reconciliation" class="nav-link">
-        <span class="nav-icon">🔍</span> Reconciliation
-      </a>
-      <a href="#reports" class="nav-link">
-        <span class="nav-icon">📈</span> Reports
-      </a>
-      <a href="#settings" class="nav-link">
-        <span class="nav-icon">⚙️</span> Settings
-      </a>
+      <a href="#dashboard" class="nav-link active" onclick="switchNav('dashboard')"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="#attendance" class="nav-link" onclick="openModal('attendanceModal')"><span class="nav-icon">⏱️</span> Attendance</a>
+      <a href="#leave" class="nav-link" onclick="openModal('leaveModal')"><span class="nav-icon">🌴</span> Leave</a>
+      <a href="#tasks" class="nav-link" onclick="openModal('tasksModal')"><span class="nav-icon">📌</span> Tasks</a>
+      <a href="#expenses" class="nav-link" onclick="openModal('expenseModal')"><span class="nav-icon">💳</span> Expenses</a>
+      <a href="#claims" class="nav-link" onclick="openModal('expenseModal')"><span class="nav-icon">📄</span> Claims</a>
+      <a href="#salary" class="nav-link" onclick="openModal('salaryModal')"><span class="nav-icon">💵</span> Salary Slip</a>
+      <a href="#eod" class="nav-link" onclick="openModal('eodModal')"><span class="nav-icon">📝</span> EOD</a>
+      <a href="#employees" class="nav-link" onclick="openModal('profileModal')"><span class="nav-icon">👥</span> Employees</a>
+      <a href="#reports" class="nav-link" onclick="openModal('eodModal')"><span class="nav-icon">📈</span> Reports</a>
+      <a href="#announcements" class="nav-link" onclick="openModal('announcementsModal')"><span class="nav-icon">📢</span> Announcements</a>
+      <a href="#settings" class="nav-link" onclick="openModal('profileModal')"><span class="nav-icon">⚙️</span> Settings</a>
     </aside>
 
-    <!-- Main Workspace -->
-    <main class="main-content">
+    <!-- Main Workspace Container -->
+    <main class="main-container">
       
-      <!-- Page Header -->
-      <div class="page-header">
-        <h1 class="page-title">HRMS Dashboard</h1>
-        <p class="page-subtitle">Human Resource Management System — Manage employees, mappings and commissions.</p>
-      </div>
-
-      <!-- Quick Action Buttons -->
-      <div class="action-btns-row">
-        <button class="btn btn-blue" onclick="scrollToSection('employees')">+ View Employees</button>
-        <button class="btn btn-outline" onclick="scrollToSection('commissions')">View Commissions</button>
-        <button class="btn btn-outline" onclick="scrollToSection('quarantine')">View Quarantine</button>
-        <button class="btn btn-outline" onclick="loadReconciliation()">Run Reconciliation</button>
-        <button class="btn btn-danger" onclick="chaosDown()">🔴 Chaos: Down</button>
-        <button class="btn btn-success" onclick="chaosUp()">🟢 Chaos: Up</button>
-      </div>
-
-      <!-- Statistics Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-head">Total Employees</div>
-          <div class="stat-val" style="color:var(--accent-blue)" id="statEmpCount">—</div>
-          <div class="stat-desc">HRMS Employee ledger</div>
+      <!-- Employee Workspace Header Banner -->
+      <div class="employee-banner">
+        <div>
+          <div class="banner-tag">EMPLOYEE WORKSPACE</div>
+          <div class="banner-name" id="bannerName">Good Afternoon, Mathew Jacob</div>
+          <div class="banner-meta" id="bannerMeta">Designteam | Junior | Thu, 20 Aug</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-head">Total Commissions</div>
-          <div class="stat-val" style="color:var(--success)" id="statCommCount">—</div>
-          <div class="stat-desc">Processed events</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head">Quarantined Records</div>
-          <div class="stat-val" style="color:var(--purple)" id="statQuarCount">—</div>
-          <div class="stat-desc">Multi-employee agent mappings</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head">Total Paid (AED)</div>
-          <div class="stat-val" style="color:var(--warning)" id="statAedTotal">—</div>
-          <div class="stat-desc">1.5% closed deal commission</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head">Reconciliation Issues</div>
-          <div class="stat-val" style="color:var(--danger)" id="statReconCount">0</div>
-          <div class="stat-desc">Deals without commission</div>
+        <div class="banner-stats">
+          <div class="stat-pill">
+            <div class="num" id="statPending">0</div>
+            <div class="lbl">Pending</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num" id="statAssets">0</div>
+            <div class="lbl">Assets</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num" id="statUnread">0</div>
+            <div class="lbl">Unread</div>
+          </div>
         </div>
       </div>
 
-      <!-- Two Column Layout: Employees & Mappings -->
+      <!-- 6 Quick Action Cards -->
+      <div class="quick-grid">
+        <div class="quick-card" onclick="openModal('attendanceModal')">
+          <div class="card-top">
+            <div class="card-icon">⏱️</div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Check Attendance</div>
+            <div class="card-status" id="actionAttStatus">Not Started</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="openModal('leaveModal')">
+          <div class="card-top">
+            <div class="card-icon">🌴</div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Apply Leave</div>
+            <div class="card-status">Casual / Annual</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="openModal('eodModal')">
+          <div class="card-top">
+            <div class="card-icon">📝</div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Continue EOD</div>
+            <div class="card-status" id="actionEodStatus">Draft Saved</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="openModal('tasksModal')">
+          <div class="card-top">
+            <div class="card-icon">📌</div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">View Tasks</div>
+            <div class="card-status" id="actionTasksCount">0 Pending</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="openModal('expenseModal')">
+          <div class="card-top">
+            <div class="card-icon">💳</div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Claim Expense</div>
+            <div class="card-status">Reimbursement</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="openModal('salaryModal')">
+          <div class="card-top">
+            <div class="card-icon">💵</div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Salary Slip</div>
+            <div class="card-status">July 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Two Column Grid -->
       <div class="dashboard-two-col">
-        <!-- Employees Overview -->
-        <div class="card-panel" id="employees">
-          <div class="card-panel-header">
-            <h2 class="card-panel-title">👥 Employees</h2>
+        <!-- Left Column -->
+        <div>
+          <!-- Today Checklist Card -->
+          <div class="card-panel">
+            <div class="card-head">
+              <div>
+                <div class="card-tag">TODAY CHECKLIST</div>
+                <div class="card-title-lg">Close the day cleanly</div>
+              </div>
+            </div>
+            <div class="checklist-list" id="checklistContainer">
+              <!-- Rendered via JS -->
+            </div>
           </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Employee ID</th>
-                  <th>Name</th>
-                </tr>
-              </thead>
-              <tbody id="employeesTbody">
-                <tr><td colspan="2" style="text-align:center; color:var(--text-secondary)">Loading...</td></tr>
-              </tbody>
-            </table>
+
+          <!-- Attendance Card -->
+          <div class="card-panel">
+            <div class="card-head">
+              <div>
+                <div class="card-tag">TODAY</div>
+                <div class="card-title-lg">Attendance</div>
+              </div>
+              <span class="status-badge orange" id="attBadge">Not started</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 0.5rem;">Start attendance when your shift begins</p>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="lbl">Check in</div>
+                <div class="val" id="attCheckIn">-</div>
+              </div>
+              <div class="stat-box">
+                <div class="lbl">Mode</div>
+                <div class="val" id="attMode">-</div>
+              </div>
+              <div class="stat-box">
+                <div class="lbl">Check out</div>
+                <div class="val" id="attCheckOut">-</div>
+              </div>
+              <div class="stat-box">
+                <div class="lbl">Work</div>
+                <div class="val" id="attWork">0s</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="openModal('attendanceModal')">Open Attendance →</button>
+          </div>
+
+          <!-- Daily Close & Assets Section -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="card-panel" style="margin-bottom:0;">
+              <div class="card-tag">DAILY CLOSE</div>
+              <div class="card-title-lg" style="margin-bottom: 0.25rem;">Today EOD</div>
+              <div style="margin-bottom: 0.5rem;"><span class="status-badge orange" id="eodBadge">Draft saved</span></div>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom: 1rem;">Finish before the day closes</p>
+              <button class="btn-primary" onclick="openModal('eodModal')">Continue EOD →</button>
+            </div>
+
+            <div class="card-panel" style="margin-bottom:0;">
+              <div class="card-tag">ASSIGNED</div>
+              <div class="card-title-lg" style="margin-bottom: 0.5rem;">Assets</div>
+              <div id="assetsContainer">
+                <!-- Asset item rendered via JS -->
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Mappings Overview -->
-        <div class="card-panel" id="mappings">
-          <div class="card-panel-header">
-            <h2 class="card-panel-title">🔗 Agent → Employee Mappings</h2>
+        <!-- Right Column Widgets -->
+        <div>
+          <!-- Task Statistics -->
+          <div class="card-panel">
+            <div class="card-tag">TASK STATUS</div>
+            <div class="card-title-lg" style="margin-bottom: 1rem;">Overview</div>
+            <div class="task-stats-grid">
+              <div class="task-stat-box">
+                <div class="lbl">Pending</div>
+                <div class="val" style="color:var(--warning);" id="taskPending">0</div>
+              </div>
+              <div class="task-stat-box">
+                <div class="lbl">In Progress</div>
+                <div class="val" style="color:var(--primary);" id="taskProgress">0</div>
+              </div>
+              <div class="task-stat-box">
+                <div class="lbl">Completed</div>
+                <div class="val" style="color:var(--success);" id="taskCompleted">0</div>
+              </div>
+            </div>
           </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Agent ID</th>
-                  <th>Employee ID</th>
-                </tr>
-              </thead>
-              <tbody id="mappingsTbody">
-                <tr><td colspan="2" style="text-align:center; color:var(--text-secondary)">Loading...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
 
-      <!-- Commissions Overview -->
-      <div class="card-panel" id="commissions">
-        <div class="card-panel-header">
-          <h2 class="card-panel-title">💰 Commission Ledger Overview</h2>
-        </div>
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Deal ID</th>
-                <th>Employee ID</th>
-                <th>Amount (AED)</th>
-                <th>Out of Sequence</th>
-                <th>Timestamp</th>
-              </tr>
-            </thead>
-            <tbody id="commissionsTbody">
-              <tr><td colspan="5" style="text-align:center; color:var(--text-secondary)">Loading...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+          <!-- Recognition & Badges -->
+          <div class="card-panel">
+            <div class="card-tag">RECOGNITION</div>
+            <div class="card-title-lg" style="margin-bottom: 0.5rem;">Badges</div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">No badges yet. Keep building your streak.</p>
+          </div>
 
-      <!-- Two Column Layout: Quarantine & Reconciliation -->
-      <div class="dashboard-two-col">
-        <!-- Quarantine Section -->
-        <div class="card-panel" id="quarantine">
-          <div class="card-panel-header">
-            <h2 class="card-panel-title">🚨 Quarantined Records</h2>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Event ID</th>
-                  <th>Reason</th>
-                  <th>Severity</th>
-                </tr>
-              </thead>
-              <tbody id="quarantineTbody">
-                <tr><td colspan="3" style="text-align:center; color:var(--text-secondary)">Loading...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Reconciliation Section -->
-        <div class="card-panel" id="reconciliation">
-          <div class="card-panel-header">
-            <h2 class="card-panel-title">🔍 Reconciliation Status</h2>
-            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.78rem" onclick="loadReconciliation()">Run ↻</button>
-          </div>
-          <div id="reconciliationBody" style="font-size:0.85rem;">
-            <div style="color:var(--text-secondary)">Click "Run Reconciliation" to compare SalesFlow deals with HRMS commissions.</div>
+          <!-- Announcements -->
+          <div class="card-panel">
+            <div class="card-head">
+              <div>
+                <div class="card-tag">UPDATES</div>
+                <div class="card-title-lg">Announcements</div>
+              </div>
+              <span class="status-badge orange" id="annBadge">0 unread</span>
+            </div>
+            <div id="announcementsWidget" style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom: 1rem;">
+              <!-- Rendered via JS -->
+            </div>
+            <a href="#" style="font-size:0.85rem; font-weight:700; color:var(--primary); text-decoration:none;" onclick="openModal('announcementsModal')">View all announcements →</a>
           </div>
         </div>
       </div>
@@ -665,126 +1025,595 @@
     </main>
   </div>
 
-  <script>
-    const API = 'http://127.0.0.1:5001';
+  <!-- PROFILE SETTINGS MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Profile Settings</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Manage your digital workspace identity, credentials, and records.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+      </div>
 
-    async function loadHRMSData() {
-      try {
-        // Employees
-        const empRes = await fetch(`${API}/api/employees`);
-        const employees = await empRes.json();
-        document.getElementById('statEmpCount').textContent = employees.length;
-
-        document.getElementById('employeesTbody').innerHTML = employees.map(e => `
-          <tr>
-            <td><strong style="color:var(--accent-blue);">${e.id}</strong></td>
-            <td>${e.name}</td>
-          </tr>
-        `).join('');
-
-        // Mappings
-        const mapRes = await fetch(`${API}/api/mappings`);
-        const mappings = await mapRes.json();
-        document.getElementById('mappingsTbody').innerHTML = mappings.map(m => `
-          <tr>
-            <td><span class="status-badge amber">${m.agent_id}</span></td>
-            <td><strong style="color:var(--accent-blue);">${m.employee_id}</strong></td>
-          </tr>
-        `).join('');
-
-        // Commissions
-        const commRes = await fetch(`${API}/api/commissions`);
-        const commissions = await commRes.json();
-        document.getElementById('statCommCount').textContent = commissions.length;
-
-        const totalAed = commissions.reduce((sum, c) => sum + (c.amount_aed || 0), 0);
-        document.getElementById('statAedTotal').textContent = totalAed ? totalAed.toLocaleString('en-AE', {maximumFractionDigits: 0}) : '0';
-
-        document.getElementById('commissionsTbody').innerHTML = commissions.length ? commissions.slice().reverse().map(c => `
-          <tr>
-            <td><code>${c.deal_id}</code></td>
-            <td><strong style="color:var(--accent-blue);">${c.employee_id}</strong></td>
-            <td><strong>${Number(c.amount_aed).toLocaleString()}</strong></td>
-            <td><span class="status-badge ${c.out_of_sequence ? 'amber' : 'green'}">${c.out_of_sequence ? 'Yes' : 'No'}</span></td>
-            <td style="color:var(--text-secondary); font-size:0.78rem">${new Date(c.created_at).toLocaleString()}</td>
-          </tr>
-        `).join('') : '<tr><td colspan="5" style="text-align:center;">No commissions recorded</td></tr>';
-
-        // Quarantine
-        const quarRes = await fetch(`${API}/api/quarantine`);
-        const quarantine = await quarRes.json();
-        document.getElementById('statQuarCount').textContent = quarantine.length;
-
-        document.getElementById('quarantineTbody').innerHTML = quarantine.length ? quarantine.map(q => `
-          <tr>
-            <td><code style="font-size:0.78rem">${q.event_id}</code></td>
-            <td><span class="status-badge purple">${q.reason}</span></td>
-            <td><span class="status-badge red">High</span></td>
-          </tr>
-        `).join('') : '<tr><td colspan="3" style="text-align:center; color:var(--text-secondary)">No quarantine records ✓</td></tr>';
-
-      } catch (e) {
-        console.error('Failed to fetch HRMS data:', e);
-      }
-    }
-
-    async function loadReconciliation() {
-      const body = document.getElementById('reconciliationBody');
-      body.innerHTML = '<div style="color:var(--text-secondary)">Reconciling SalesFlow and HRMS records...</div>';
-      try {
-        const r = await fetch(`${API}/api/reconciliation`);
-        const res = await r.json();
-
-        const missing = res.deals_without_commission || [];
-        const extra = res.commissions_without_deal || [];
-        const quar = res.quarantined_records || [];
-
-        document.getElementById('statReconCount').textContent = missing.length;
-
-        body.innerHTML = `
-          <div style="display:flex; flex-direction:column; gap:0.75rem;">
-            <div>
-              <div style="font-size:0.75rem; color:var(--text-secondary); font-weight:600; uppercase">Deals Without Commission (${missing.length})</div>
-              ${missing.length ? missing.map(d => `<span class="status-badge amber" style="margin:2px">${d}</span>`).join('') : '<span class="status-badge green">None ✓</span>'}
+      <div class="modal-body">
+        <div class="profile-layout">
+          <!-- Left Sidebar -->
+          <div class="profile-sidebar">
+            <div class="user-mini-card">
+              <div class="user-mini-avatar">MJ</div>
+              <div style="font-weight:800; font-size:0.95rem;" id="profName">Mathew Jacob</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" id="profRole">Junior Design Engineer</div>
+              <div style="font-size:0.72rem; font-weight:700; color:var(--primary); margin-top:8px;">Profile Completion: <span id="profPct">46%</span></div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="profFill"></div></div>
             </div>
-            <div>
-              <div style="font-size:0.75rem; color:var(--text-secondary); font-weight:600; uppercase">Commissions Without Deal (${extra.length})</div>
-              ${extra.length ? extra.map(d => `<span class="status-badge red" style="margin:2px">${d}</span>`).join('') : '<span class="status-badge green">None ✓</span>'}
-            </div>
-            <div>
-              <div style="font-size:0.75rem; color:var(--text-secondary); font-weight:600; uppercase">Quarantined Records (${quar.length})</div>
-              ${quar.length ? quar.map(q => `<span class="status-badge purple" style="margin:2px">${q.event_id}</span>`).join('') : '<span class="status-badge green">None ✓</span>'}
+
+            <div class="tab-nav">
+              <button class="tab-btn active" onclick="switchTab('personalTab')">Personal Info</button>
+              <button class="tab-btn" onclick="switchTab('jobTab')">Workspace & Job</button>
+              <button class="tab-btn" onclick="switchTab('identityTab')">Identity & Regulatory</button>
+              <button class="tab-btn" onclick="switchTab('bankTab')">Bank Account</button>
+              <button class="tab-btn" onclick="switchTab('docsTab')">Documents & Files</button>
             </div>
           </div>
-        `;
+
+          <!-- Tab Content -->
+          <div>
+            <!-- Personal Info -->
+            <div id="personalTab" class="tab-content">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.25rem;">Personal Profile</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Update your birth details, gender identity, and location information.</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Date of Birth</label>
+                  <input type="text" class="form-control" id="pDob" value="30/01/2005" />
+                </div>
+                <div class="form-group">
+                  <label>Gender</label>
+                  <input type="text" class="form-control" id="pGender" value="Male" />
+                </div>
+                <div class="form-group full">
+                  <label>Permanent Address</label>
+                  <input type="text" class="form-control" id="pAddress" value="Building 4, Business Bay, Dubai, UAE" />
+                </div>
+                <div class="form-group full">
+                  <label>Bio / Notes</label>
+                  <textarea class="form-control" id="pBio" rows="3">Junior Design Engineer passionate about user experience and responsive architecture.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Workspace & Job -->
+            <div id="jobTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Workspace & Job Details</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Employee ID</label>
+                  <input type="text" class="form-control" value="E-101" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Department</label>
+                  <input type="text" class="form-control" value="Designteam" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Designation</label>
+                  <input type="text" class="form-control" value="Junior Design Engineer" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Joining Date</label>
+                  <input type="text" class="form-control" value="15/01/2024" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Employment Type</label>
+                  <input type="text" class="form-control" value="Full Time" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Reporting Manager</label>
+                  <input type="text" class="form-control" value="Ravi Kumar" readonly />
+                </div>
+              </div>
+            </div>
+
+            <!-- Identity & Regulatory -->
+            <div id="identityTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Identity & Regulatory Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Government ID</label>
+                  <input type="text" class="form-control" value="AE-784-2024-998811" readonly />
+                </div>
+                <div class="form-group">
+                  <label>PAN / Tax ID</label>
+                  <input type="text" class="form-control" value="TAX-UAE-990812" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Aadhaar / National ID</label>
+                  <input type="text" class="form-control" value="784-1995-1234567-1" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Blood Group</label>
+                  <input type="text" class="form-control" value="O+" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Bank Account -->
+            <div id="bankTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Bank Account Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Account Holder Name</label>
+                  <input type="text" class="form-control" value="Mathew Jacob" />
+                </div>
+                <div class="form-group">
+                  <label>Bank Name</label>
+                  <input type="text" class="form-control" value="Emirates NBD" />
+                </div>
+                <div class="form-group">
+                  <label>Account Number</label>
+                  <input type="text" class="form-control" value="XXXX XXXX 1234" readonly />
+                </div>
+                <div class="form-group">
+                  <label>IFSC / SWIFT</label>
+                  <input type="text" class="form-control" value="EBILAEADXXX" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Documents & Files -->
+            <div id="docsTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Documents & Files</div>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div class="checklist-item">
+                  <span>📄 Resume_Mathew_Jacob.pdf</span>
+                  <span class="status-badge green">Verified</span>
+                </div>
+                <div class="checklist-item">
+                  <span>🆔 National_ID_Proof.pdf</span>
+                  <span class="status-badge green">Verified</span>
+                </div>
+                <div class="checklist-item">
+                  <span>📝 Employment_Agreement.pdf</span>
+                  <span class="status-badge green">Signed</span>
+                </div>
+                <button class="btn-secondary" style="margin-top: 8px;">+ Upload New Document</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <button class="btn-secondary" onclick="alert('Password reset link sent to your corporate email!')">Change Password</button>
+          <button class="btn-secondary" onclick="openModal('salaryModal')">Salary Slip</button>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn-secondary" onclick="closeModal('profileModal')">Close</button>
+          <button class="btn-primary" style="width:auto;" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Modals -->
+  <!-- Attendance Modal -->
+  <div class="modal-overlay" id="attendanceModal">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title">Attendance Check In / Out</div>
+        <button class="modal-close" onclick="closeModal('attendanceModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem;">
+          <label>Work Mode</label>
+          <select class="form-control" id="modalAttMode">
+            <option value="Office">Office</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn-primary" onclick="doCheckIn()">Check In Now</button>
+          <button class="btn-secondary" style="flex:1" onclick="doCheckOut()">Check Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EOD Modal -->
+  <div class="modal-overlay" id="eodModal">
+    <div class="modal-container" style="max-width: 650px;">
+      <div class="modal-header">
+        <div class="modal-title">Daily EOD Report</div>
+        <button class="modal-close" onclick="closeModal('eodModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Today's Work Summary</label>
+          <textarea class="form-control" id="eodWork" rows="3" placeholder="Describe tasks accomplished today..."></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Completed Tasks</label>
+          <input type="text" class="form-control" id="eodCompleted" placeholder="e.g. Completed dashboard design specs" />
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Challenges / Blockers</label>
+          <input type="text" class="form-control" id="eodChallenges" placeholder="None" />
+        </div>
+        <div class="form-group">
+          <label>Tomorrow's Plan</label>
+          <input type="text" class="form-control" id="eodPlan" placeholder="e.g. Conduct component UI review" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="saveEod('Draft')">Save Draft</button>
+        <button class="btn-primary" style="width:auto;" onclick="saveEod('Submitted')">Submit EOD Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leave Modal -->
+  <div class="modal-overlay" id="leaveModal">
+    <div class="modal-container" style="max-width: 550px;">
+      <div class="modal-header">
+        <div class="modal-title">Apply for Leave</div>
+        <button class="modal-close" onclick="closeModal('leaveModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Leave Type</label>
+            <select class="form-control" id="leaveType">
+              <option value="Casual">Casual Leave</option>
+              <option value="Annual">Annual Leave</option>
+              <option value="Sick">Sick Leave</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" class="form-control" id="leaveStart" />
+          </div>
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="date" class="form-control" id="leaveEnd" />
+          </div>
+          <div class="form-group full">
+            <label>Reason</label>
+            <textarea class="form-control" id="leaveReason" rows="3" placeholder="State reason for leave..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('leaveModal')">Cancel</button>
+        <button class="btn-primary" style="width:auto;" onclick="applyLeave()">Submit Leave Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expense Modal -->
+  <div class="modal-overlay" id="expenseModal">
+    <div class="modal-container" style="max-width: 550px;">
+      <div class="modal-header">
+        <div class="modal-title">Claim Expense Reimbursement</div>
+        <button class="modal-close" onclick="closeModal('expenseModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Expense Type</label>
+            <select class="form-control" id="expType">
+              <option value="Office Supplies">Office Supplies</option>
+              <option value="Travel">Travel</option>
+              <option value="Client Meeting">Client Meeting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount (AED)</label>
+            <input type="number" class="form-control" id="expAmount" placeholder="450" />
+          </div>
+          <div class="form-group full">
+            <label>Description</label>
+            <input type="text" class="form-control" id="expDesc" placeholder="Describe expense..." />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('expenseModal')">Cancel</button>
+        <button class="btn-primary" style="width:auto;" onclick="claimExpense()">Submit Expense Claim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Salary Slip Modal -->
+  <div class="modal-overlay" id="salaryModal">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <div class="modal-title">Salary Slip — July 2026</div>
+        <button class="modal-close" onclick="closeModal('salaryModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--secondary-bg); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color); display:flex; flex-direction:column; gap:0.75rem;">
+          <div style="display:flex; justify-content:space-between;"><span>Basic Salary</span><strong>AED 12,000.00</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Housing & Allowances</span><strong>AED 3,500.00</strong></div>
+          <div style="display:flex; justify-content:space-between; color: var(--danger);"><span>Deductions</span><strong>- AED 500.00</strong></div>
+          <hr style="border: none; border-top: 1px solid var(--border-color);" />
+          <div style="display:flex; justify-content:space-between; font-size: 1.1rem; font-weight: 800; color: var(--success);"><span>Net Salary Paid</span><span>AED 15,000.00</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="alert('Downloading PDF salary slip...')">Download PDF</button>
+        <button class="btn-primary" style="width:auto;" onclick="closeModal('salaryModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasks Modal -->
+  <div class="modal-overlay" id="tasksModal">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title">Employee Tasks</div>
+        <button class="modal-close" onclick="closeModal('tasksModal')">✕</button>
+      </div>
+      <div class="modal-body" id="tasksModalList">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcements Modal -->
+  <div class="modal-overlay" id="announcementsModal">
+    <div class="modal-container" style="max-width: 650px;">
+      <div class="modal-header">
+        <div class="modal-title">Announcements</div>
+        <button class="modal-close" onclick="closeModal('announcementsModal')">✕</button>
+      </div>
+      <div class="modal-body" id="announcementsFullList">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://127.0.0.1:5001/api/workspace';
+
+    async function loadDashboard() {
+      document.getElementById('errorBanner').style.display = 'none';
+      try {
+        const r = await fetch(`${API}/dashboard?employee_id=E-101`);
+        if (!r.ok) {
+          throw new Error('API Error');
+        }
+        const data = await r.json();
+
+        // Banner
+        document.getElementById('bannerName').textContent = `Good Afternoon, ${data.employee.name}`;
+        document.getElementById('bannerMeta').textContent = `${data.employee.department} | ${data.employee.designation} | ${new Date().toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+
+        document.getElementById('statPending').textContent = data.header_stats.pending;
+        document.getElementById('statAssets').textContent = data.header_stats.assets;
+        document.getElementById('statUnread').textContent = data.header_stats.unread;
+
+        document.getElementById('actionAttStatus').textContent = data.attendance_today.status;
+        document.getElementById('actionEodStatus').textContent = data.eod_today.status;
+        document.getElementById('actionTasksCount').textContent = `${data.header_stats.pending} Pending`;
+
+        // Attendance Card
+        document.getElementById('attBadge').textContent = data.attendance_today.status;
+        document.getElementById('attBadge').className = `status-badge ${data.attendance_today.status === 'Checked in' ? 'green' : 'orange'}`;
+        document.getElementById('attCheckIn').textContent = data.attendance_today.check_in;
+        document.getElementById('attMode').textContent = data.attendance_today.mode;
+        document.getElementById('attCheckOut').textContent = data.attendance_today.check_out;
+        document.getElementById('attWork').textContent = data.attendance_today.work_duration;
+
+        // EOD Card
+        document.getElementById('eodBadge').textContent = data.eod_today.status;
+        document.getElementById('eodWork').value = data.eod_today.work_summary || '';
+        document.getElementById('eodCompleted').value = data.eod_today.completed_tasks || '';
+        document.getElementById('eodChallenges').value = data.eod_today.challenges || '';
+        document.getElementById('eodPlan').value = data.eod_today.tomorrow_plan || '';
+
+        // Task Stats
+        document.getElementById('taskPending').textContent = data.task_stats.pending;
+        document.getElementById('taskProgress').textContent = data.task_stats.in_progress;
+        document.getElementById('taskCompleted').textContent = data.task_stats.completed;
+
+        // Checklist
+        const clContainer = document.getElementById('checklistContainer');
+        clContainer.innerHTML = data.checklist.map(item => `
+          <div class="checklist-item">
+            <div class="checklist-left">
+              <span>●</span> ${item.title}
+            </div>
+            <span class="status-badge ${item.color}">${item.status}</span>
+          </div>
+        `).join('');
+
+        loadAssets();
+        loadAnnouncements();
+        loadTasks();
       } catch (e) {
-        body.innerHTML = '<div style="color:var(--danger)">Failed to run reconciliation. Ensure SalesFlow is running.</div>';
+        document.getElementById('errorBanner').style.display = 'flex';
       }
     }
 
-    async function chaosDown() {
-      const r = await fetch(`${API}/_chaos/down`, { method: 'POST' });
-      const res = await r.json();
-      alert(`HRMS Chaos: DOWN (503 Service Unavailable). ${res.message || ''}`);
+    async function doCheckIn() {
+      const mode = document.getElementById('modalAttMode').value;
+      await fetch(`${API}/attendance/check-in`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ employee_id: 'E-101', mode: mode })
+      });
+      closeModal('attendanceModal');
+      loadDashboard();
     }
 
-    async function chaosUp() {
-      const r = await fetch(`${API}/_chaos/up`, { method: 'POST' });
-      const res = await r.json();
-      alert(`HRMS Chaos: UP (Service Restored). ${res.message || ''}`);
-      loadHRMSData();
+    async function doCheckOut() {
+      await fetch(`${API}/attendance/check-out`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ employee_id: 'E-101' })
+      });
+      closeModal('attendanceModal');
+      loadDashboard();
+    }
+
+    async function saveEod(status) {
+      await fetch(`${API}/eod`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          employee_id: 'E-101',
+          today_work: document.getElementById('eodWork').value,
+          completed_tasks: document.getElementById('eodCompleted').value,
+          challenges: document.getElementById('eodChallenges').value,
+          tomorrow_plan: document.getElementById('eodPlan').value,
+          status: status
+        })
+      });
+      closeModal('eodModal');
+      loadDashboard();
+    }
+
+    async function loadAssets() {
+      const r = await fetch(`${API}/assets?employee_id=E-101`);
+      if (r.ok) {
+        const assets = await r.json();
+        const container = document.getElementById('assetsContainer');
+        if (assets.length) {
+          container.innerHTML = assets.map(a => `
+            <div class="checklist-item">
+              <div>
+                <div style="font-size:0.85rem; font-weight:700;">💻 ${a.asset_name}</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">ID: ${a.asset_code} · ${a.condition}</div>
+              </div>
+              <span class="status-badge green">${a.status}</span>
+            </div>
+          `).join('');
+        } else {
+          container.innerHTML = '<p style="font-size:0.85rem; color:var(--text-muted);">No assets assigned</p>';
+        }
+      }
+    }
+
+    async function loadAnnouncements() {
+      const r = await fetch(`${API}/announcements`);
+      if (r.ok) {
+        const items = await r.json();
+        const widget = document.getElementById('announcementsWidget');
+        widget.innerHTML = items.slice(0, 2).map(a => `
+          <div class="checklist-item" style="align-items:flex-start;">
+            <div>
+              <div style="font-size:0.85rem; font-weight:700;">${a.title}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${a.category} · ${a.published_date}</div>
+            </div>
+            ${a.is_unread ? '<span class="status-badge orange">New</span>' : ''}
+          </div>
+        `).join('');
+
+        const fullList = document.getElementById('announcementsFullList');
+        fullList.innerHTML = items.map(a => `
+          <div class="checklist-item" style="margin-bottom:0.75rem; flex-direction:column; align-items:flex-start;">
+            <div style="display:flex; justify-content:space-between; width:100%; margin-bottom:4px;">
+              <span style="font-size:0.95rem; font-weight:800;">${a.title}</span>
+              <span class="status-badge gray">${a.category}</span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-muted);">${a.content}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function loadTasks() {
+      const r = await fetch(`${API}/tasks?employee_id=E-101`);
+      if (r.ok) {
+        const tasks = await r.json();
+        const list = document.getElementById('tasksModalList');
+        list.innerHTML = tasks.map(t => `
+          <div class="checklist-item" style="margin-bottom:0.75rem;">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${t.title}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${t.description} · Due: ${t.due_date}</div>
+            </div>
+            <span class="status-badge ${t.status === 'Completed' ? 'green' : 'orange'}">${t.status}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function applyLeave() {
+      await fetch(`${API}/leaves`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          employee_id: 'E-101',
+          leave_type: document.getElementById('leaveType').value,
+          start_date: document.getElementById('leaveStart').value,
+          end_date: document.getElementById('leaveEnd').value,
+          reason: document.getElementById('leaveReason').value
+        })
+      });
+      alert('Leave application submitted!');
+      closeModal('leaveModal');
+    }
+
+    async function claimExpense() {
+      await fetch(`${API}/expenses`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          employee_id: 'E-101',
+          expense_type: document.getElementById('expType').value,
+          amount_aed: document.getElementById('expAmount').value,
+          description: document.getElementById('expDesc').value
+        })
+      });
+      alert('Expense claim submitted!');
+      closeModal('expenseModal');
+    }
+
+    async function saveProfile() {
+      await fetch(`${API}/profile`, {
+        method: 'PUT',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          employee_id: 'E-101',
+          dob: document.getElementById('pDob').value,
+          gender: document.getElementById('pGender').value,
+          permanent_address: document.getElementById('pAddress').value,
+          bio: document.getElementById('pBio').value
+        })
+      });
+      alert('Profile settings saved successfully!');
+      closeModal('profileModal');
+    }
+
+    // Modal & Sidebar Controls
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).style.display = 'block';
+      event.target.classList.add('active');
+    }
+
+    function switchNav(name) {
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      event.target.closest('.nav-link').classList.add('active');
     }
 
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
     }
 
-    function scrollToSection(id) {
-      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-    }
-
-    loadHRMSData();
-    setInterval(loadHRMSData, 10000);
+    loadDashboard();
   </script>
 </body>
 </html>
