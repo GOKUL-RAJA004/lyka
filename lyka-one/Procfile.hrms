@@ -1,0 +1,3 @@
+# HRMS — Procfile entry
+# Run with: gunicorn "hrms.app:create_app()" --bind 0.0.0.0:5001
+hrms: python -m hrms.app
