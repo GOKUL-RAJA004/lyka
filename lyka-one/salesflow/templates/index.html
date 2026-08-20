@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SalesFlow CRM — Lyka One</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #161a24;
+      --card: #1e2433;
+      --border: #2a3147;
+      --accent: #4f8ef7;
+      --accent2: #7c5ef7;
+      --success: #22d37b;
+      --warning: #f7a74f;
+      --danger: #f75e5e;
+      --text: #e8eaf0;
+      --muted: #7b82a0;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    header {
+      background: linear-gradient(135deg, #1a1f35 0%, #0d1220 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo-text { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.3px; }
+    .logo-sub { font-size: 0.7rem; color: var(--muted); font-weight: 400; }
+    .status-pill {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: rgba(34,211,123,0.12); color: var(--success);
+      padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 500;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    .nav { display: flex; gap: 0.5rem; align-items: center; }
+    .nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 8px; transition: all 0.2s;
+    }
+    .nav a:hover, .nav a.active { background: var(--card); color: var(--text); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 2rem; font-weight: 700; margin: 0.25rem 0; }
+    .stat-sub { font-size: 0.75rem; color: var(--muted); }
+    .accent-blue { color: var(--accent); }
+    .accent-green { color: var(--success); }
+    .accent-orange { color: var(--warning); }
+    .accent-purple { color: var(--accent2); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .section-header {
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .section-title { font-size: 0.9rem; font-weight: 600; }
+    .section-badge {
+      background: var(--surface); color: var(--muted); padding: 2px 10px;
+      border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 0.75rem 1.5rem; font-size: 0.72rem; color: var(--muted); text-align: left;
+         text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; background: var(--surface); }
+    td { padding: 0.85rem 1.5rem; font-size: 0.85rem; border-top: 1px solid var(--border); }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 10px;
+      border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+    }
+    .badge-green { background: rgba(34,211,123,0.12); color: var(--success); }
+    .badge-orange { background: rgba(247,167,79,0.12); color: var(--warning); }
+    .badge-blue { background: rgba(79,142,247,0.12); color: var(--accent); }
+    .badge-red { background: rgba(247,94,94,0.12); color: var(--danger); }
+
+    .actions-section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 1.5rem; }
+    .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem; }
+    .action-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .action-group label { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    input, select {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; font-family: inherit;
+      outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .btn {
+      padding: 9px 18px; border-radius: 8px; border: none; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #3d7ef5; transform: translateY(-1px); }
+    .btn-success { background: var(--success); color: #000; }
+    .btn-success:hover { background: #1cb86a; }
+    .btn-warning { background: var(--warning); color: #000; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 12px; font-size: 0.78rem; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--border); }
+
+    .result-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.5rem; font-size: 0.82rem; color: var(--muted);
+      font-family: 'Courier New', monospace; white-space: pre-wrap; max-height: 200px; overflow-y: auto;
+      margin-top: 1rem;
+    }
+    .result-box.success { border-color: var(--success); color: var(--success); }
+    .result-box.error { border-color: var(--danger); color: var(--danger); }
+
+    .spinner {
+      display: inline-block; width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty { padding: 2.5rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+    .link-btn {
+      color: var(--accent); text-decoration: none; font-size: 0.78rem; font-weight: 500;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center; padding: 2rem; color: var(--muted); font-size: 0.78rem;
+      border-top: 1px solid var(--border); margin-top: 2rem;
+    }
+    .hrms-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600; transition: opacity 0.2s;
+    }
+    .hrms-link:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon">💼</div>
+    <div>
+      <div class="logo-text">SalesFlow CRM</div>
+      <div class="logo-sub">Lyka One Assessment · Port 5000</div>
+    </div>
+  </div>
+  <div class="nav">
+    <a href="#agents" class="active">Agents</a>
+    <a href="#deals">Deals</a>
+    <a href="#outbox">Outbox</a>
+    <a href="http://127.0.0.1:5001/" target="_blank" class="hrms-link">HRMS →</a>
+  </div>
+  <div class="status-pill"><div class="status-dot"></div> Running</div>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-grid" id="stats">
+    <div class="stat-card">
+      <div class="stat-label">Agents</div>
+      <div class="stat-value accent-blue" id="stat-agents">—</div>
+      <div class="stat-sub">Registered in SalesFlow</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Deals</div>
+      <div class="stat-value accent-purple" id="stat-deals">—</div>
+      <div class="stat-sub">All deal records</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Closed Won</div>
+      <div class="stat-value accent-green" id="stat-closed">—</div>
+      <div class="stat-sub">Successfully closed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Outbox Pending</div>
+      <div class="stat-value accent-orange" id="stat-pending">—</div>
+      <div class="stat-sub">Awaiting delivery to HRMS</div>
+    </div>
+  </div>
+
+  <!-- Book / Close Deal -->
+  <div class="actions-section">
+    <div class="section-header">
+      <span class="section-title">📬 Submit Deal Event</span>
+    </div>
+    <div class="actions-grid">
+      <div class="action-group">
+        <label>Deal ID</label>
+        <input id="inp-deal" placeholder="e.g. D-5010" />
+      </div>
+      <div class="action-group">
+        <label>Agent ID</label>
+        <select id="inp-agent"></select>
+      </div>
+      <div class="action-group">
+        <label>Amount (AED)</label>
+        <input id="inp-amount" type="number" placeholder="e.g. 1200000" />
+      </div>
+    </div>
+    <div style="display:flex;gap:0.75rem;padding:0 1.5rem 1.5rem">
+      <button class="btn btn-primary" onclick="bookDeal()">Book Deal</button>
+      <button class="btn btn-success" onclick="closeDeal()">Close Deal</button>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="drainOutbox()">🔄 Drain Outbox</button>
+    </div>
+    <div id="action-result" style="padding: 0 1.5rem 1.5rem; display:none;">
+      <div class="result-box" id="action-result-text"></div>
+    </div>
+  </div>
+
+  <!-- Agents & Deals -->
+  <div class="grid-2">
+    <div class="section" id="agents">
+      <div class="section-header">
+        <span class="section-title">👤 Agents</span>
+        <span class="section-badge" id="agents-count">0</span>
+      </div>
+      <div id="agents-body"><div class="empty">Loading…</div></div>
+    </div>
+
+    <div class="section" id="deals">
+      <div class="section-header">
+        <span class="section-title">🏠 Deals</span>
+        <span class="section-badge" id="deals-count">0</span>
+      </div>
+      <div id="deals-body"><div class="empty">Loading…</div></div>
+    </div>
+  </div>
+
+  <!-- Outbox -->
+  <div class="section" id="outbox">
+    <div class="section-header">
+      <span class="section-title">📤 Event Outbox</span>
+      <span class="section-badge" id="outbox-count">0</span>
+    </div>
+    <div id="outbox-body"><div class="empty">Loading…</div></div>
+  </div>
+
+</div>
+<footer>SalesFlow CRM · Lyka One Graduate Assessment · <a href="http://127.0.0.1:5001/" class="link-btn">Open HRMS Dashboard →</a></footer>
+
+<script>
+const API = 'http://127.0.0.1:5000';
+let agentList = [];
+
+async function load() {
+  try {
+    // Agents
+    const ag = await fetch(`${API}/api/agents`).then(r=>r.json());
+    agentList = ag;
+    document.getElementById('stat-agents').textContent = ag.length;
+    document.getElementById('agents-count').textContent = ag.length;
+    const agSel = document.getElementById('inp-agent');
+    agSel.innerHTML = ag.map(a=>`<option value="${a.id}">${a.id} — ${a.name}</option>`).join('');
+    if (ag.length) {
+      document.getElementById('agents-body').innerHTML = `
+        <table>
+          <thead><tr><th>Agent ID</th><th>Name</th></tr></thead>
+          <tbody>${ag.map(a=>`<tr><td><span class="badge badge-blue">${a.id}</span></td><td>${a.name}</td></tr>`).join('')}</tbody>
+        </table>`;
+    } else {
+      document.getElementById('agents-body').innerHTML = '<div class="empty">No agents found. Run seed.py</div>';
+    }
+
+    // Deals
+    const dl = await fetch(`${API}/api/deals`).then(r=>r.json());
+    document.getElementById('stat-deals').textContent = dl.length;
+    document.getElementById('deals-count').textContent = dl.length;
+    document.getElementById('stat-closed').textContent = dl.filter(d=>d.status==='closed_won').length;
+    if (dl.length) {
+      document.getElementById('deals-body').innerHTML = `
+        <table>
+          <thead><tr><th>Deal ID</th><th>Agent</th><th>Amount AED</th><th>Status</th></tr></thead>
+          <tbody>${dl.slice(-10).reverse().map(d=>`
+            <tr>
+              <td><code>${d.id}</code></td>
+              <td>${d.agent_id}</td>
+              <td>${d.amount_aed ? Number(d.amount_aed).toLocaleString() : '—'}</td>
+              <td><span class="badge ${d.status==='closed_won'?'badge-green':d.status==='booked'?'badge-blue':'badge-orange'}">${d.status}</span></td>
+            </tr>`).join('')}</tbody>
+        </table>`;
+    } else {
+      document.getElementById('deals-body').innerHTML = '<div class="empty">No deals yet</div>';
+    }
+
+    // Outbox
+    const ob = await fetch(`${API}/api/outbox`).then(r=>r.json());
+    const pending = ob.filter(e=>e.status==='pending').length;
+    document.getElementById('stat-pending').textContent = pending;
+    document.getElementById('outbox-count').textContent = ob.length;
+    if (ob.length) {
+      document.getElementById('outbox-body').innerHTML = `
+        <table>
+          <thead><tr><th>Event ID</th><th>Deal ID</th><th>Agent</th><th>Status</th></tr></thead>
+          <tbody>${ob.slice(-8).reverse().map(e=>`
+            <tr>
+              <td><code style="font-size:0.75rem">${e.event_id}</code></td>
+              <td>${e.deal_id||'—'}</td>
+              <td>${e.agent_id||'—'}</td>
+              <td><span class="badge ${e.status==='delivered'?'badge-green':e.status==='pending'?'badge-orange':'badge-red'}">${e.status}</span></td>
+            </tr>`).join('')}</tbody>
+        </table>`;
+    } else {
+      document.getElementById('outbox-body').innerHTML = '<div class="empty">Outbox is empty</div>';
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+function showResult(data, ok) {
+  const box = document.getElementById('action-result');
+  const txt = document.getElementById('action-result-text');
+  box.style.display = 'block';
+  txt.className = `result-box ${ok ? 'success' : 'error'}`;
+  txt.textContent = JSON.stringify(data, null, 2);
+  setTimeout(load, 600);
+}
+
+async function bookDeal() {
+  const deal = document.getElementById('inp-deal').value.trim();
+  const agent = document.getElementById('inp-agent').value;
+  const amount = document.getElementById('inp-amount').value;
+  if (!deal || !amount) return alert('Fill in Deal ID and Amount');
+  const r = await fetch(`${API}/api/deals/${deal}/book`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({agent_id: agent, amount_aed: parseFloat(amount)})
+  });
+  showResult(await r.json(), r.ok);
+}
+
+async function closeDeal() {
+  const deal = document.getElementById('inp-deal').value.trim();
+  const agent = document.getElementById('inp-agent').value;
+  const amount = document.getElementById('inp-amount').value;
+  if (!deal || !amount) return alert('Fill in Deal ID and Amount');
+  const r = await fetch(`${API}/api/deals/${deal}/close`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({agent_id: agent, amount_aed: parseFloat(amount)})
+  });
+  showResult(await r.json(), r.ok);
+}
+
+async function drainOutbox() {
+  const r = await fetch(`${API}/api/outbox/drain`, {method:'POST'});
+  showResult(await r.json(), r.ok);
+}
+
+load();
+setInterval(load, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Pyrefly configuration for lyka-one
+# Points Pyrefly to the project virtual environment so it can resolve
+# flask, sqlalchemy, and all other installed packages.
+
+python_interpreter = "d:\\GOKUL\\GK\\Project\\LYKA\\lyka-one\\venv\\Scripts\\python.exe"

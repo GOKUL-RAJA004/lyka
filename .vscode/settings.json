@@ -1,0 +1,8 @@
+{
+  "python.defaultInterpreterPath": "d:\\GOKUL\\GK\\Project\\LYKA\\lyka-one\\venv\\Scripts\\python.exe",
+  "python.analysis.extraPaths": [
+    "d:\\GOKUL\\GK\\Project\\LYKA\\lyka-one"
+  ],
+  "pyrefly.pythonInterpreter": "d:\\GOKUL\\GK\\Project\\LYKA\\lyka-one\\venv\\Scripts\\python.exe",
+  "pyrefly.configFile": "d:\\GOKUL\\GK\\Project\\LYKA\\lyka-one\\pyrefly.toml"
+}

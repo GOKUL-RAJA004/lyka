@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HRMS Dashboard — Lyka One</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #161a24;
+      --card: #1e2433;
+      --border: #2a3147;
+      --accent: #7c5ef7;
+      --accent2: #4f8ef7;
+      --success: #22d37b;
+      --warning: #f7a74f;
+      --danger: #f75e5e;
+      --quarantine: #c45ef7;
+      --text: #e8eaf0;
+      --muted: #7b82a0;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    header {
+      background: linear-gradient(135deg, #1a1535 0%, #0d0d20 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo-text { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.3px; }
+    .logo-sub { font-size: 0.7rem; color: var(--muted); font-weight: 400; }
+
+    .status-pill {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 500;
+    }
+    .status-pill.up { background: rgba(34,211,123,0.12); color: var(--success); }
+    .status-pill.down { background: rgba(247,94,94,0.12); color: var(--danger); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    .nav { display: flex; gap: 0.5rem; align-items: center; }
+    .nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 8px; transition: all 0.2s;
+    }
+    .nav a:hover { background: var(--card); color: var(--text); }
+    .sf-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600; transition: opacity 0.2s;
+    }
+    .sf-link:hover { opacity: 0.85; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.25rem 1.5rem; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 2rem; font-weight: 700; margin: 0.25rem 0; }
+    .stat-sub { font-size: 0.75rem; color: var(--muted); }
+
+    .chaos-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .chaos-info h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .chaos-info p { font-size: 0.78rem; color: var(--muted); }
+    .chaos-btns { display: flex; gap: 0.75rem; }
+
+    .btn {
+      padding: 9px 18px; border-radius: 8px; border: none; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s;
+    }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #e54a4a; }
+    .btn-success { background: var(--success); color: #000; }
+    .btn-success:hover { background: #1cb86a; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--border); }
+    .btn-purple { background: var(--accent); color: #fff; }
+    .btn-purple:hover { background: #6a4de0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .section-header {
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .section-title { font-size: 0.9rem; font-weight: 600; }
+    .section-badge { background: var(--surface); color: var(--muted); padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 0.75rem 1.5rem; font-size: 0.72rem; color: var(--muted); text-align: left; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; background: var(--surface); }
+    td { padding: 0.85rem 1.5rem; font-size: 0.85rem; border-top: 1px solid var(--border); }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; }
+    .badge-green { background: rgba(34,211,123,0.12); color: var(--success); }
+    .badge-orange { background: rgba(247,167,79,0.12); color: var(--warning); }
+    .badge-blue { background: rgba(79,142,247,0.12); color: var(--accent2); }
+    .badge-red { background: rgba(247,94,94,0.12); color: var(--danger); }
+    .badge-purple { background: rgba(124,94,247,0.12); color: var(--quarantine); }
+
+    .empty { padding: 2.5rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .result-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.5rem; font-size: 0.82rem; color: var(--muted);
+      font-family: 'Courier New', monospace; white-space: pre-wrap; max-height: 120px; overflow-y: auto;
+      margin-top: 0.75rem;
+    }
+    .result-box.success { border-color: var(--success); color: var(--success); }
+    .result-box.error { border-color: var(--danger); color: var(--danger); }
+
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.78rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+    .link-btn { color: var(--accent); text-decoration: none; font-size: 0.78rem; font-weight: 500; }
+    .link-btn:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon">🏢</div>
+    <div>
+      <div class="logo-text">HRMS</div>
+      <div class="logo-sub">Lyka One Assessment · Port 5001</div>
+    </div>
+  </div>
+  <div class="nav">
+    <a href="#employees">Employees</a>
+    <a href="#commissions">Commissions</a>
+    <a href="#quarantine">Quarantine</a>
+    <a href="#reconciliation">Reconcile</a>
+    <a href="http://127.0.0.1:5000/" target="_blank" class="sf-link">SalesFlow →</a>
+  </div>
+  <div id="status-pill" class="status-pill up"><div class="status-dot"></div> <span id="status-text">Running</span></div>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Employees</div>
+      <div class="stat-value" style="color:var(--accent2)" id="stat-emp">—</div>
+      <div class="stat-sub">In HRMS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Commissions</div>
+      <div class="stat-value" style="color:var(--success)" id="stat-comm">—</div>
+      <div class="stat-sub">Total paid</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Quarantined</div>
+      <div class="stat-value" style="color:var(--quarantine)" id="stat-quar">—</div>
+      <div class="stat-sub">Ambiguous agent mappings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total AED</div>
+      <div class="stat-value" style="color:var(--warning)" id="stat-aed">—</div>
+      <div class="stat-sub">Commission value</div>
+    </div>
+  </div>
+
+  <!-- Chaos Panel -->
+  <div class="chaos-panel">
+    <div class="chaos-info">
+      <h3>⚡ Chaos Testing</h3>
+      <p>Simulate HRMS downtime — SalesFlow will queue events in its outbox and retry on recovery.</p>
+    </div>
+    <div class="chaos-btns">
+      <button class="btn btn-danger" onclick="chaosDown()">🔴 Take HRMS Down</button>
+      <button class="btn btn-success" onclick="chaosUp()">🟢 Bring HRMS Up</button>
+    </div>
+  </div>
+  <div id="chaos-result" style="margin-bottom:1.5rem;display:none"><div class="result-box" id="chaos-result-text"></div></div>
+
+  <!-- Employees & Mappings -->
+  <div class="grid-2">
+    <div class="section" id="employees">
+      <div class="section-header">
+        <span class="section-title">👤 Employees</span>
+        <span class="section-badge" id="emp-count">0</span>
+      </div>
+      <div id="emp-body"><div class="empty">Loading…</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">🔗 Agent → Employee Mappings</span>
+        <span class="section-badge" id="map-count">0</span>
+      </div>
+      <div id="map-body"><div class="empty">Loading…</div></div>
+    </div>
+  </div>
+
+  <!-- Commissions -->
+  <div class="section" id="commissions" style="margin-bottom:1.5rem">
+    <div class="section-header">
+      <span class="section-title">💰 Commissions</span>
+      <span class="section-badge" id="comm-count">0</span>
+    </div>
+    <div id="comm-body"><div class="empty">Loading…</div></div>
+  </div>
+
+  <!-- Quarantine & Reconciliation -->
+  <div class="grid-2">
+    <div class="section" id="quarantine">
+      <div class="section-header">
+        <span class="section-title">🚨 Quarantine</span>
+        <span class="section-badge" id="quar-count">0</span>
+      </div>
+      <div id="quar-body"><div class="empty">Loading…</div></div>
+    </div>
+
+    <div class="section" id="reconciliation">
+      <div class="section-header">
+        <span class="section-title">🔍 Reconciliation</span>
+        <button class="btn btn-ghost" style="padding:4px 12px;font-size:0.78rem" onclick="loadReconciliation()">Run ↻</button>
+      </div>
+      <div id="recon-body"><div class="empty">Click "Run" to reconcile</div></div>
+    </div>
+  </div>
+
+</div>
+<footer>HRMS · Lyka One Graduate Assessment · <a href="http://127.0.0.1:5000/" class="link-btn">Open SalesFlow Dashboard →</a></footer>
+
+<script>
+const API = 'http://127.0.0.1:5001';
+
+async function load() {
+  try {
+    // Employees
+    const emp = await fetch(`${API}/api/employees`).then(r=>r.json());
+    document.getElementById('stat-emp').textContent = emp.length;
+    document.getElementById('emp-count').textContent = emp.length;
+    document.getElementById('emp-body').innerHTML = emp.length
+      ? `<table><thead><tr><th>Employee ID</th><th>Name</th></tr></thead>
+         <tbody>${emp.map(e=>`<tr><td><span class="badge badge-blue">${e.id}</span></td><td>${e.name}</td></tr>`).join('')}</tbody></table>`
+      : '<div class="empty">No employees</div>';
+
+    // Mappings
+    const maps = await fetch(`${API}/api/mappings`).then(r=>r.json());
+    document.getElementById('map-count').textContent = maps.length;
+    document.getElementById('map-body').innerHTML = maps.length
+      ? `<table><thead><tr><th>Agent ID</th><th>Employee ID</th></tr></thead>
+         <tbody>${maps.map(m=>`<tr><td><span class="badge badge-orange">${m.agent_id}</span></td><td><span class="badge badge-blue">${m.employee_id}</span></td></tr>`).join('')}</tbody></table>`
+      : '<div class="empty">No mappings</div>';
+
+    // Commissions
+    const comms = await fetch(`${API}/api/commissions`).then(r=>r.json());
+    document.getElementById('stat-comm').textContent = comms.length;
+    document.getElementById('comm-count').textContent = comms.length;
+    const totalAed = comms.reduce((s,c)=>s+c.amount_aed,0);
+    document.getElementById('stat-aed').textContent = totalAed ? totalAed.toLocaleString('en-AE',{maximumFractionDigits:0}) : '0';
+    document.getElementById('comm-body').innerHTML = comms.length
+      ? `<table><thead><tr><th>Deal ID</th><th>Employee</th><th>Amount (AED)</th><th>Out of Seq</th><th>Created</th></tr></thead>
+         <tbody>${comms.slice().reverse().map(c=>`
+           <tr>
+             <td><code>${c.deal_id}</code></td>
+             <td><span class="badge badge-blue">${c.employee_id}</span></td>
+             <td><strong>${Number(c.amount_aed).toLocaleString()}</strong></td>
+             <td>${c.out_of_sequence ? '<span class="badge badge-orange">Yes</span>' : '<span class="badge badge-green">No</span>'}</td>
+             <td style="color:var(--muted);font-size:0.78rem">${new Date(c.created_at).toLocaleString()}</td>
+           </tr>`).join('')}</tbody></table>`
+      : '<div class="empty">No commissions yet</div>';
+
+    // Quarantine
+    const quar = await fetch(`${API}/api/quarantine`).then(r=>r.json());
+    document.getElementById('stat-quar').textContent = quar.length;
+    document.getElementById('quar-count').textContent = quar.length;
+    document.getElementById('quar-body').innerHTML = quar.length
+      ? `<table><thead><tr><th>Event ID</th><th>Reason</th><th>Time</th></tr></thead>
+         <tbody>${quar.map(q=>`
+           <tr>
+             <td><code style="font-size:0.75rem">${q.event_id}</code></td>
+             <td><span class="badge badge-purple">${q.reason}</span></td>
+             <td style="color:var(--muted);font-size:0.75rem">${new Date(q.created_at).toLocaleString()}</td>
+           </tr>`).join('')}</tbody></table>`
+      : '<div class="empty">No quarantine records ✓</div>';
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadReconciliation() {
+  document.getElementById('recon-body').innerHTML = '<div class="empty">Reconciling…</div>';
+  try {
+    const r = await fetch(`${API}/api/reconciliation`).then(r=>r.json());
+    const missing = r.deals_without_commission || [];
+    const extra = r.commissions_without_deal || [];
+    const quar = r.quarantined_records || [];
+    document.getElementById('recon-body').innerHTML = `
+      <div style="padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1rem">
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;margin-bottom:0.5rem">Deals without commission (${missing.length})</div>
+          ${missing.length ? missing.map(d=>`<span class="badge badge-orange" style="margin-right:4px">${d}</span>`).join('') : '<span class="badge badge-green">None ✓</span>'}
+        </div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;margin-bottom:0.5rem">Commissions without deal (${extra.length})</div>
+          ${extra.length ? extra.map(d=>`<span class="badge badge-red" style="margin-right:4px">${d}</span>`).join('') : '<span class="badge badge-green">None ✓</span>'}
+        </div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;margin-bottom:0.5rem">Quarantined (${quar.length})</div>
+          ${quar.length ? quar.map(q=>`<span class="badge badge-purple" style="margin-right:4px">${q.event_id}</span>`).join('') : '<span class="badge badge-green">None ✓</span>'}
+        </div>
+      </div>`;
+  } catch(e) {
+    document.getElementById('recon-body').innerHTML = '<div class="empty">Error fetching reconciliation</div>';
+  }
+}
+
+async function chaosDown() {
+  const r = await fetch(`${API}/_chaos/down`, {method:'POST'});
+  const data = await r.json();
+  const pill = document.getElementById('status-pill');
+  const txt = document.getElementById('status-text');
+  pill.className = 'status-pill down';
+  txt.textContent = 'DOWN (503)';
+  const box = document.getElementById('chaos-result');
+  box.style.display = 'block';
+  document.getElementById('chaos-result-text').className = 'result-box error';
+  document.getElementById('chaos-result-text').textContent = JSON.stringify(data, null, 2);
+}
+
+async function chaosUp() {
+  const r = await fetch(`${API}/_chaos/up`, {method:'POST'});
+  const data = await r.json();
+  const pill = document.getElementById('status-pill');
+  const txt = document.getElementById('status-text');
+  pill.className = 'status-pill up';
+  txt.textContent = 'Running';
+  const box = document.getElementById('chaos-result');
+  box.style.display = 'block';
+  document.getElementById('chaos-result-text').className = 'result-box success';
+  document.getElementById('chaos-result-text').textContent = JSON.stringify(data, null, 2);
+  setTimeout(load, 500);
+}
+
+load();
+setInterval(load, 10000);
+</script>
+</body>
+</html>
