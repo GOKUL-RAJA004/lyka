@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <title>HRMS — Human Resource Management System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +26,8 @@
       --warning-bg: #FEF3C7;
       --danger: #EF4444;
       --danger-bg: #FEE2E2;
-      --card-radius: 16px;
-      --btn-radius: 10px;
+      --card-radius: 8px;
+      --btn-radius: 6px;
       --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     }
@@ -35,20 +36,21 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--secondary-bg);
       color: var(--text-main);
-      min-height: 100vh;
+      height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
     /* Top Navigation Header */
     header {
       background: var(--card-bg);
       border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 40;
       padding: 0 1.5rem;
       height: 64px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -171,6 +173,8 @@
     .app-layout {
       display: flex;
       flex: 1;
+      height: calc(100vh - 64px);
+      overflow: hidden;
     }
 
     /* Left Sidebar Navigation (12 Modules) */
@@ -182,6 +186,9 @@
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      flex-shrink: 0;
+      height: 100%;
+      overflow-y: auto;
       transition: transform 0.3s ease;
     }
 
@@ -204,13 +211,15 @@
     }
 
     .nav-link.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: none;
+      border-left: 3px solid var(--primary);
+      padding-left: calc(0.85rem - 3px);
     }
 
     .nav-link.active .nav-icon {
-      color: #FFFFFF;
+      color: var(--primary);
     }
 
     .nav-icon {
@@ -226,6 +235,9 @@
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
+      height: 100%;
+      overflow-y: auto;
+      min-width: 0;
     }
 
     /* Error Alert Banner */
@@ -254,6 +266,80 @@
       font-weight: 700;
     }
 
+    .service-switcher-dropdown {
+      position: relative;
+      margin-left: 1rem;
+    }
+    
+    .service-switcher-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+      height: 40px;
+    }
+
+    .service-switcher-btn:hover {
+      background: var(--secondary-bg);
+    }
+    
+    .service-switcher-menu {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      width: 210px;
+      display: none;
+      flex-direction: column;
+      z-index: 100;
+      overflow: hidden;
+    }
+    
+    .service-switcher-menu.show {
+      display: flex;
+    }
+    
+    .service-switcher-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    
+    .service-switcher-item:hover {
+      background: var(--secondary-bg);
+    }
+    
+    .service-switcher-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    
+    .service-switcher-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     /* Employee Workspace Banner */
     .employee-banner {
       background: var(--card-bg);
@@ -277,10 +363,10 @@
     }
 
     .banner-name {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-size: 1.2rem;
+      font-weight: 700;
       color: var(--text-main);
-      letter-spacing: -0.4px;
+      letter-spacing: -0.3px;
     }
 
     .banner-meta {
@@ -334,14 +420,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      height: 120px;
+      height: 108px;
       cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
     }
 
     .quick-card:hover {
-      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       border-color: var(--primary);
     }
@@ -401,6 +486,7 @@
         left: -250px;
         top: 64px;
         bottom: 0;
+        height: auto;
         z-index: 30;
       }
       .sidebar.open { transform: translateX(250px); }
@@ -740,7 +826,6 @@
       background: var(--secondary-bg);
     }
 
-    /* Responsive */
     @media (max-width: 768px) {
       .profile-layout { grid-template-columns: 1fr; }
       .profile-sidebar { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
@@ -748,20 +833,113 @@
       .form-grid { grid-template-columns: 1fr; }
       .form-group.full { grid-column: span 1; }
     }
+
+    /* Table row hover */
+    tr:hover td { background: #FAFAFA; }
+
+    /* Skeleton loading */
+    .skeleton {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E9EBEE 50%, #F3F4F6 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 4px;
+      min-height: 14px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    /* Role Switcher Styles */
+    .role-switcher-dropdown {
+      position: relative;
+    }
+
+    .role-switcher-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      border-radius: var(--btn-radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-switcher-btn:hover {
+      background: #EDE9FE;
+      border-color: var(--primary);
+    }
+
+    .role-switcher-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow-md);
+      width: 220px;
+      padding: 0.5rem;
+      z-index: 100;
+      display: none;
+    }
+
+    .role-switcher-menu.active, .role-switcher-menu.show {
+      display: block;
+    }
+
+    .role-menu-header {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.35rem 0.65rem;
+      margin-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .role-switcher-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .role-switcher-item:hover {
+      background: var(--secondary-bg);
+      color: var(--primary);
+    }
+
+    .role-switcher-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
 
   <!-- Error Alert Banner -->
   <div id="errorBanner" class="error-banner" style="display: none;">
-    <span>⚠️ Failed to load latest dashboard data. Please refresh once.</span>
+    <span><i class="fa-solid fa-triangle-exclamation"></i> Failed to load latest dashboard data. Please refresh once.</span>
     <button onclick="loadDashboard()">Retry / Refresh</button>
   </div>
 
   <!-- Top Header Navigation -->
   <header>
     <div class="header-left">
-      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
       <a href="#" class="brand-box">
         <!-- HRMS Logo: Gear + Person Silhouette -->
         <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -775,40 +953,76 @@
           <span class="brand-subtitle">Human Resource Management System</span>
         </div>
       </a>
+      
+      <!-- Service Switcher Dropdown -->
+      <div class="service-switcher-dropdown">
+        <button class="service-switcher-btn" onclick="toggleServiceSwitcher(event)">
+          <span class="service-switcher-icon">
+            <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#7C3AED"/><circle cx="20" cy="15" r="4" fill="#FFFFFF"/><path d="M 12 28 C 12 24 16 22 20 22 C 24 22 28 24 28 28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/><path d="M 9 9 L 16 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="31" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/><path d="M 31 9 L 24 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/></svg>
+          </span>
+          HRMS
+          <span style="font-size: 0.6rem; margin-left: 4px; color: var(--text-muted)">▼</span>
+        </button>
+        <div class="service-switcher-menu" id="serviceSwitcherMenu">
+          <a href="{{ salesflow_url }}/" class="service-switcher-item">
+            <span class="service-switcher-icon">
+              <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#7C3AED"/><rect x="8" y="24" width="4" height="9" rx="1" fill="#FFFFFF" opacity="0.75"/><rect x="15" y="19" width="4" height="14" rx="1" fill="#FFFFFF" opacity="0.88"/><rect x="22" y="14" width="4" height="19" rx="1" fill="#FFFFFF"/><rect x="29" y="9" width="4" height="24" rx="1" fill="#FFFFFF"/><path d="M 7 22 Q 18 18 31 7" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round"/><path d="M 24 7 H 32 V 15" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            CRM / SalesFlow
+          </a>
+          <a href="#" class="service-switcher-item active">
+            <span class="service-switcher-icon">
+              <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#7C3AED"/><circle cx="20" cy="15" r="4" fill="#FFFFFF"/><path d="M 12 28 C 12 24 16 22 20 22 C 24 22 28 24 28 28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/><path d="M 9 9 L 16 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="31" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/><path d="M 31 9 L 24 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/></svg>
+            </span>
+            <i class="fa-solid fa-check"></i> HRMS
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="header-right">
-      <button class="icon-btn" title="Theme">☀️</button>
-      <button class="icon-btn" onclick="openModal('announcementsModal')" title="Notifications">🔔</button>
-      <button class="icon-btn" onclick="openModal('tasksModal')" title="Messages">💬</button>
+      <button class="icon-btn" title="Theme"><i class="fa-solid fa-sun"></i></button>
+      <button class="icon-btn" onclick="openModal('announcementsModal')" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+      <button class="icon-btn" onclick="openModal('tasksModal')" title="Messages"><i class="fa-solid fa-message"></i></button>
 
       <div class="status-indicator">
         <span>●</span> Active
       </div>
 
-      <div class="user-avatar-btn" onclick="openModal('profileModal')" title="Profile Settings">
-        <div class="avatar-circle">MJ</div>
-        <span class="user-name">Mathew Jacob</span>
-        <span style="font-size:0.7rem; color:var(--text-muted)">▼</span>
+      <!-- Role / User Profile Workspace Selector -->
+      <div class="role-switcher-dropdown">
+        <button class="role-switcher-btn" id="roleSwitcherBtn" onclick="toggleRoleSwitcher(event)" title="Switch Active Workspace Role">
+          <div class="avatar-circle" id="headerAvatarCircle">GK</div>
+          <span class="user-name" id="headerUserName">GOKUL</span>
+          <span class="role-badge-icon" id="roleBadgeIcon" style="display:inline-flex; align-items:center;"><i class="fa-solid fa-crown"></i></span>
+          <span id="roleBadgeText" style="font-size:0.75rem; font-weight:700; color:var(--primary);">ADMIN</span>
+          <span style="font-size: 0.65rem; margin-left: 2px; color: var(--text-muted)">▼</span>
+        </button>
+        <div class="role-switcher-menu" id="roleSwitcherMenu">
+          <div class="role-menu-header">Authorized Workspaces</div>
+          <div id="roleMenuItems"></div>
+        </div>
       </div>
+      
+      <button class="icon-btn" onclick="logout()" title="Logout" style="color:var(--danger)"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
   </header>
 
   <div class="app-layout">
     <!-- Left Sidebar Navigation (12 Items) -->
     <aside class="sidebar" id="sidebar">
-      <a href="#dashboard" class="nav-link active" onclick="switchNav('dashboard')"><span class="nav-icon">📊</span> Dashboard</a>
-      <a href="#attendance" class="nav-link" onclick="openModal('attendanceModal')"><span class="nav-icon">⏱️</span> Attendance</a>
-      <a href="#leave" class="nav-link" onclick="openModal('leaveModal')"><span class="nav-icon">🌴</span> Leave</a>
-      <a href="#tasks" class="nav-link" onclick="openModal('tasksModal')"><span class="nav-icon">📌</span> Tasks</a>
-      <a href="#expenses" class="nav-link" onclick="openModal('expenseModal')"><span class="nav-icon">💳</span> Expenses</a>
-      <a href="#claims" class="nav-link" onclick="openModal('expenseModal')"><span class="nav-icon">📄</span> Claims</a>
-      <a href="#salary" class="nav-link" onclick="openModal('salaryModal')"><span class="nav-icon">💵</span> Salary Slip</a>
-      <a href="#eod" class="nav-link" onclick="openModal('eodModal')"><span class="nav-icon">📝</span> EOD</a>
-      <a href="#employees" class="nav-link" onclick="openModal('profileModal')"><span class="nav-icon">👥</span> Employees</a>
-      <a href="#reports" class="nav-link" onclick="openModal('eodModal')"><span class="nav-icon">📈</span> Reports</a>
-      <a href="#announcements" class="nav-link" onclick="openModal('announcementsModal')"><span class="nav-icon">📢</span> Announcements</a>
-      <a href="#settings" class="nav-link" onclick="openModal('profileModal')"><span class="nav-icon">⚙️</span> Settings</a>
+      <a href="#dashboard" class="nav-link active" onclick="switchNav('dashboard')"><span class="nav-icon">▪</span> Dashboard</a>
+      <a href="#attendance" class="nav-link" onclick="openModal('attendanceModal')"><span class="nav-icon">◷</span> Attendance</a>
+      <a href="#leave" class="nav-link" onclick="openModal('leaveModal')"><span class="nav-icon">◻</span> Leave</a>
+      <a href="#tasks" class="nav-link" onclick="openModal('tasksModal')"><span class="nav-icon">◈</span> Tasks</a>
+      <a href="#expenses" class="nav-link" onclick="openModal('expenseModal')"><span class="nav-icon">◆</span> Expenses</a>
+      <a href="#claims" class="nav-link" onclick="openModal('expenseModal')"><span class="nav-icon">◇</span> Claims</a>
+      <a href="#salary" class="nav-link" onclick="openModal('salaryModal')"><span class="nav-icon">▸</span> Salary Slip</a>
+      <a href="#eod" class="nav-link" onclick="openModal('eodModal')"><span class="nav-icon">▹</span> EOD</a>
+      <a href="#employees" class="nav-link" onclick="openModal('profileModal')"><span class="nav-icon">◉</span> Employees</a>
+      <a href="#reports" class="nav-link" onclick="openModal('eodModal')"><span class="nav-icon">▲</span> Reports</a>
+      <a href="#announcements" class="nav-link" onclick="openModal('announcementsModal')"><span class="nav-icon">◎</span> Announcements</a>
+      <a href="#settings" class="nav-link" onclick="openModal('profileModal')"><span class="nav-icon">◦</span> Settings</a>
     </aside>
 
     <!-- Main Workspace Container -->
@@ -818,8 +1032,8 @@
       <div class="employee-banner">
         <div>
           <div class="banner-tag">EMPLOYEE WORKSPACE</div>
-          <div class="banner-name" id="bannerName">Good Afternoon, Mathew Jacob</div>
-          <div class="banner-meta" id="bannerMeta">Designteam | Junior | Thu, 20 Aug</div>
+          <div class="banner-name" id="bannerName">Good Afternoon, GOKUL</div>
+          <div class="banner-meta" id="bannerMeta">Engineering | Senior Full Stack Engineer | Thu, Aug 20</div>
         </div>
         <div class="banner-stats">
           <div class="stat-pill">
@@ -839,9 +1053,9 @@
 
       <!-- 6 Quick Action Cards -->
       <div class="quick-grid">
-        <div class="quick-card" onclick="openModal('attendanceModal')">
+        <div class="quick-card" onclick="openModal('attendanceModal')" data-section="attendance">
           <div class="card-top">
-            <div class="card-icon">⏱️</div>
+            <div class="card-icon"><i class="fa-solid fa-stopwatch"></i></div>
             <div class="card-arrow">→</div>
           </div>
           <div>
@@ -850,9 +1064,9 @@
           </div>
         </div>
 
-        <div class="quick-card" onclick="openModal('leaveModal')">
+        <div class="quick-card" onclick="openModal('leaveModal')" data-section="leave">
           <div class="card-top">
-            <div class="card-icon">🌴</div>
+            <div class="card-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
             <div class="card-arrow">→</div>
           </div>
           <div>
@@ -861,9 +1075,9 @@
           </div>
         </div>
 
-        <div class="quick-card" onclick="openModal('eodModal')">
+        <div class="quick-card" onclick="openModal('eodModal')" data-section="eod">
           <div class="card-top">
-            <div class="card-icon">📝</div>
+            <div class="card-icon"><i class="fa-solid fa-file-pen"></i></div>
             <div class="card-arrow">→</div>
           </div>
           <div>
@@ -872,9 +1086,9 @@
           </div>
         </div>
 
-        <div class="quick-card" onclick="openModal('tasksModal')">
+        <div class="quick-card" onclick="openModal('tasksModal')" data-section="tasks">
           <div class="card-top">
-            <div class="card-icon">📌</div>
+            <div class="card-icon"><i class="fa-solid fa-thumbtack"></i></div>
             <div class="card-arrow">→</div>
           </div>
           <div>
@@ -883,9 +1097,9 @@
           </div>
         </div>
 
-        <div class="quick-card" onclick="openModal('expenseModal')">
+        <div class="quick-card" onclick="openModal('expenseModal')" data-section="expenses">
           <div class="card-top">
-            <div class="card-icon">💳</div>
+            <div class="card-icon"><i class="fa-solid fa-credit-card"></i></div>
             <div class="card-arrow">→</div>
           </div>
           <div>
@@ -894,14 +1108,14 @@
           </div>
         </div>
 
-        <div class="quick-card" onclick="openModal('salaryModal')">
+        <div class="quick-card" onclick="loadAndOpenSalaryModal()" data-section="salary">
           <div class="card-top">
-            <div class="card-icon">💵</div>
+            <div class="card-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
             <div class="card-arrow">→</div>
           </div>
           <div>
             <div class="card-title">Salary Slip</div>
-            <div class="card-status">July 2026</div>
+            <div class="card-status">Live Payroll + Commissions</div>
           </div>
         </div>
       </div>
@@ -911,7 +1125,7 @@
         <!-- Left Column -->
         <div>
           <!-- Today Checklist Card -->
-          <div class="card-panel">
+          <div class="card-panel" data-section="eod">
             <div class="card-head">
               <div>
                 <div class="card-tag">TODAY CHECKLIST</div>
@@ -924,7 +1138,7 @@
           </div>
 
           <!-- Attendance Card -->
-          <div class="card-panel">
+          <div class="card-panel" data-section="attendance">
             <div class="card-head">
               <div>
                 <div class="card-tag">TODAY</div>
@@ -958,7 +1172,7 @@
 
           <!-- Daily Close & Assets Section -->
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div class="card-panel" style="margin-bottom:0;">
+            <div class="card-panel" style="margin-bottom:0;" data-section="eod">
               <div class="card-tag">DAILY CLOSE</div>
               <div class="card-title-lg" style="margin-bottom: 0.25rem;">Today EOD</div>
               <div style="margin-bottom: 0.5rem;"><span class="status-badge orange" id="eodBadge">Draft saved</span></div>
@@ -966,7 +1180,7 @@
               <button class="btn-primary" onclick="openModal('eodModal')">Continue EOD →</button>
             </div>
 
-            <div class="card-panel" style="margin-bottom:0;">
+            <div class="card-panel" style="margin-bottom:0;" data-section="dashboard">
               <div class="card-tag">ASSIGNED</div>
               <div class="card-title-lg" style="margin-bottom: 0.5rem;">Assets</div>
               <div id="assetsContainer">
@@ -979,7 +1193,7 @@
         <!-- Right Column Widgets -->
         <div>
           <!-- Task Statistics -->
-          <div class="card-panel">
+          <div class="card-panel" data-section="tasks">
             <div class="card-tag">TASK STATUS</div>
             <div class="card-title-lg" style="margin-bottom: 1rem;">Overview</div>
             <div class="task-stats-grid">
@@ -999,14 +1213,14 @@
           </div>
 
           <!-- Recognition & Badges -->
-          <div class="card-panel">
+          <div class="card-panel" data-section="dashboard">
             <div class="card-tag">RECOGNITION</div>
             <div class="card-title-lg" style="margin-bottom: 0.5rem;">Badges</div>
             <p style="font-size:0.85rem; color:var(--text-muted);">No badges yet. Keep building your streak.</p>
           </div>
 
           <!-- Announcements -->
-          <div class="card-panel">
+          <div class="card-panel" data-section="announcements">
             <div class="card-head">
               <div>
                 <div class="card-tag">UPDATES</div>
@@ -1018,6 +1232,36 @@
               <!-- Rendered via JS -->
             </div>
             <a href="#" style="font-size:0.85rem; font-weight:700; color:var(--primary); text-decoration:none;" onclick="openModal('announcementsModal')">View all announcements →</a>
+          </div>
+
+          <!-- Executive Analytics & Reconciliation (Admin / HR / Manager) -->
+          <div class="card-panel" data-section="reports" id="analyticsReconcileCard">
+            <div class="card-head">
+              <div>
+                <div class="card-tag">INTELLIGENCE & AUDIT</div>
+                <div class="card-title-lg">Commissions & Reconciliation</div>
+              </div>
+              <button class="btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="loadAnalyticsAndReconciliation()">
+                <i class="fa-solid fa-rotate"></i> Sync
+              </button>
+            </div>
+            <div class="task-stats-grid" style="margin-bottom:1rem;">
+              <div class="task-stat-box">
+                <div class="lbl">Commissions (AED)</div>
+                <div class="val" style="color:var(--primary); font-size:1.05rem;" id="anaTotalComm">0</div>
+              </div>
+              <div class="task-stat-box">
+                <div class="lbl">Quarantined</div>
+                <div class="val" style="color:var(--warning); font-size:1.05rem;" id="anaQuarantine">0</div>
+              </div>
+              <div class="task-stat-box">
+                <div class="lbl">Sync Status</div>
+                <div class="val" style="font-size:0.95rem;" id="anaReconcileStatus">—</div>
+              </div>
+            </div>
+            <div id="anaLeaderboard" style="display:flex; flex-direction:column; gap:0.4rem;">
+              <div style="font-size:0.8rem; color:var(--text-muted);">Loading analytics...</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1033,7 +1277,7 @@
           <div class="modal-title">Profile Settings</div>
           <div style="font-size:0.8rem; color:var(--text-muted);">Manage your digital workspace identity, credentials, and records.</div>
         </div>
-        <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+        <button class="modal-close" onclick="closeModal('profileModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="modal-body">
@@ -1041,9 +1285,9 @@
           <!-- Left Sidebar -->
           <div class="profile-sidebar">
             <div class="user-mini-card">
-              <div class="user-mini-avatar">MJ</div>
-              <div style="font-weight:800; font-size:0.95rem;" id="profName">Mathew Jacob</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);" id="profRole">Junior Design Engineer</div>
+              <div class="user-mini-avatar">GK</div>
+              <div style="font-weight:800; font-size:0.95rem;" id="profName">GOKUL</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" id="profRole">Senior Full Stack Engineer</div>
               <div style="font-size:0.72rem; font-weight:700; color:var(--primary); margin-top:8px;">Profile Completion: <span id="profPct">46%</span></div>
               <div class="progress-bar-bg"><div class="progress-bar-fill" id="profFill"></div></div>
             </div>
@@ -1054,6 +1298,7 @@
               <button class="tab-btn" onclick="switchTab('identityTab')">Identity & Regulatory</button>
               <button class="tab-btn" onclick="switchTab('bankTab')">Bank Account</button>
               <button class="tab-btn" onclick="switchTab('docsTab')">Documents & Files</button>
+              <button class="tab-btn" onclick="switchTab('notifyTab')">Notifications</button>
             </div>
           </div>
 
@@ -1064,6 +1309,10 @@
               <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.25rem;">Personal Profile</div>
               <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Update your birth details, gender identity, and location information.</div>
               <div class="form-grid">
+                <div class="form-group full">
+                  <label>Email Address</label>
+                  <input type="email" class="form-control" id="pEmail" value="employee1@lyka.local" />
+                </div>
                 <div class="form-group">
                   <label>Date of Birth</label>
                   <input type="text" class="form-control" id="pDob" value="30/01/2005" />
@@ -1165,7 +1414,7 @@
               <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Documents & Files</div>
               <div style="display:flex; flex-direction:column; gap:0.75rem;">
                 <div class="checklist-item">
-                  <span>📄 Resume_Mathew_Jacob.pdf</span>
+                  <span><i class="fa-solid fa-file"></i> Resume_Mathew_Jacob.pdf</span>
                   <span class="status-badge green">Verified</span>
                 </div>
                 <div class="checklist-item">
@@ -1173,10 +1422,29 @@
                   <span class="status-badge green">Verified</span>
                 </div>
                 <div class="checklist-item">
-                  <span>📝 Employment_Agreement.pdf</span>
+                  <span><i class="fa-solid fa-file-pen"></i> Employment_Agreement.pdf</span>
                   <span class="status-badge green">Signed</span>
                 </div>
                 <button class="btn-secondary" style="margin-top: 8px;">+ Upload New Document</button>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="notifyTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Email Notification Preferences</div>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefEmail" checked> Enable Email Notifications
+                </label>
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefTask" checked> Task Assignments
+                </label>
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefLeave" checked> Leave Updates
+                </label>
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefCrm" checked> CRM Commissions
+                </label>
               </div>
             </div>
           </div>
@@ -1202,7 +1470,7 @@
     <div class="modal-container" style="max-width: 480px;">
       <div class="modal-header">
         <div class="modal-title">Attendance Check In / Out</div>
-        <button class="modal-close" onclick="closeModal('attendanceModal')">✕</button>
+        <button class="modal-close" onclick="closeModal('attendanceModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="form-group" style="margin-bottom:1rem;">
@@ -1226,7 +1494,7 @@
     <div class="modal-container" style="max-width: 650px;">
       <div class="modal-header">
         <div class="modal-title">Daily EOD Report</div>
-        <button class="modal-close" onclick="closeModal('eodModal')">✕</button>
+        <button class="modal-close" onclick="closeModal('eodModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="form-group" style="margin-bottom: 1rem;">
@@ -1258,7 +1526,7 @@
     <div class="modal-container" style="max-width: 550px;">
       <div class="modal-header">
         <div class="modal-title">Apply for Leave</div>
-        <button class="modal-close" onclick="closeModal('leaveModal')">✕</button>
+        <button class="modal-close" onclick="closeModal('leaveModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="form-grid">
@@ -1296,7 +1564,7 @@
     <div class="modal-container" style="max-width: 550px;">
       <div class="modal-header">
         <div class="modal-title">Claim Expense Reimbursement</div>
-        <button class="modal-close" onclick="closeModal('expenseModal')">✕</button>
+        <button class="modal-close" onclick="closeModal('expenseModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="form-grid">
@@ -1329,20 +1597,21 @@
   <div class="modal-overlay" id="salaryModal">
     <div class="modal-container" style="max-width: 500px;">
       <div class="modal-header">
-        <div class="modal-title">Salary Slip — July 2026</div>
-        <button class="modal-close" onclick="closeModal('salaryModal')">✕</button>
+        <div class="modal-title" id="salaryModalTitle">Salary Slip</div>
+        <button class="modal-close" onclick="closeModal('salaryModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div style="background: var(--secondary-bg); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color); display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="display:flex; justify-content:space-between;"><span>Basic Salary</span><strong>AED 12,000.00</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>Housing & Allowances</span><strong>AED 3,500.00</strong></div>
-          <div style="display:flex; justify-content:space-between; color: var(--danger);"><span>Deductions</span><strong>- AED 500.00</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Basic Salary</span><strong id="salBasic">—</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Housing & Allowances</span><strong id="salAllowances">—</strong></div>
+          <div style="display:flex; justify-content:space-between; color: var(--primary);"><span>Sales Commissions</span><strong id="salCommissions">—</strong></div>
+          <div style="display:flex; justify-content:space-between; color: var(--danger);"><span>Deductions</span><strong id="salDeductions">—</strong></div>
           <hr style="border: none; border-top: 1px solid var(--border-color);" />
-          <div style="display:flex; justify-content:space-between; font-size: 1.1rem; font-weight: 800; color: var(--success);"><span>Net Salary Paid</span><span>AED 15,000.00</span></div>
+          <div style="display:flex; justify-content:space-between; font-size: 1.1rem; font-weight: 800; color: var(--success);"><span>Net Salary Paid</span><span id="salNet">—</span></div>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn-secondary" onclick="alert('Downloading PDF salary slip...')">Download PDF</button>
+        <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
         <button class="btn-primary" style="width:auto;" onclick="closeModal('salaryModal')">Close</button>
       </div>
     </div>
@@ -1353,7 +1622,7 @@
     <div class="modal-container" style="max-width: 600px;">
       <div class="modal-header">
         <div class="modal-title">Employee Tasks</div>
-        <button class="modal-close" onclick="closeModal('tasksModal')">✕</button>
+        <button class="modal-close" onclick="closeModal('tasksModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body" id="tasksModalList">
         <!-- Rendered via JS -->
@@ -1366,7 +1635,7 @@
     <div class="modal-container" style="max-width: 650px;">
       <div class="modal-header">
         <div class="modal-title">Announcements</div>
-        <button class="modal-close" onclick="closeModal('announcementsModal')">✕</button>
+        <button class="modal-close" onclick="closeModal('announcementsModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body" id="announcementsFullList">
         <!-- Rendered via JS -->
@@ -1374,21 +1643,75 @@
     </div>
   </div>
 
+  <div id="toastContainer" style="position:fixed; bottom:20px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:8px;"></div>
+
   <script>
-    const API = 'http://127.0.0.1:5001/api/workspace';
+    const API = '/api/workspace';
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? '#FEE2E2' : type === 'info' ? '#EDE9FE' : '#D1FAE5';
+      const fg = type === 'error' ? '#991B1B' : type === 'info' ? '#5B21B6' : '#065F46';
+      const border = type === 'error' ? '#EF4444' : type === 'info' ? '#7C3AED' : '#10B981';
+      toast.style.cssText = `background:${bg}; color:${fg}; border-left:4px solid ${border}; padding:10px 16px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.12); font-size:0.85rem; font-weight:600; max-width:360px; transition:opacity 0.3s;`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function toggleServiceSwitcher(e) {
+      if(e) e.stopPropagation();
+      document.getElementById('serviceSwitcherMenu').classList.toggle('show');
+    }
+
+    document.addEventListener('click', function(e) {
+      const serviceMenu = document.getElementById('serviceSwitcherMenu');
+      if (serviceMenu && !e.target.closest('.service-switcher-dropdown')) {
+        serviceMenu.classList.remove('show', 'active');
+      }
+      const roleMenu = document.getElementById('roleSwitcherMenu');
+      if (roleMenu && !e.target.closest('.role-switcher-dropdown')) {
+        roleMenu.classList.remove('show', 'active');
+      }
+    });
 
     async function loadDashboard() {
       document.getElementById('errorBanner').style.display = 'none';
+      const empId = currentUser ? currentUser.id : 'E-101';
       try {
-        const r = await fetch(`${API}/dashboard?employee_id=E-101`);
+        const r = await fetch(`${API}/dashboard?employee_id=${encodeURIComponent(empId)}`);
         if (!r.ok) {
           throw new Error('API Error');
         }
         const data = await r.json();
 
-        // Banner
-        document.getElementById('bannerName').textContent = `Good Afternoon, ${data.employee.name}`;
-        document.getElementById('bannerMeta').textContent = `${data.employee.department} | ${data.employee.designation} | ${new Date().toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+        function getWish() {
+          const hour = new Date().getHours();
+          if (hour < 12) return 'Good Morning';
+          if (hour < 17) return 'Good Afternoon';
+          return 'Good Evening';
+        }
+
+        const realTimeWish = getWish();
+        const realTimeDate = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+        document.getElementById('bannerName').textContent = `${realTimeWish}, ${data.employee.name}`;
+        document.getElementById('bannerMeta').textContent = `${data.employee.department} | ${data.employee.designation} | ${realTimeDate}`;
 
         document.getElementById('statPending').textContent = data.header_stats.pending;
         document.getElementById('statAssets').textContent = data.header_stats.assets;
@@ -1398,7 +1721,6 @@
         document.getElementById('actionEodStatus').textContent = data.eod_today.status;
         document.getElementById('actionTasksCount').textContent = `${data.header_stats.pending} Pending`;
 
-        // Attendance Card
         document.getElementById('attBadge').textContent = data.attendance_today.status;
         document.getElementById('attBadge').className = `status-badge ${data.attendance_today.status === 'Checked in' ? 'green' : 'orange'}`;
         document.getElementById('attCheckIn').textContent = data.attendance_today.check_in;
@@ -1406,32 +1728,32 @@
         document.getElementById('attCheckOut').textContent = data.attendance_today.check_out;
         document.getElementById('attWork').textContent = data.attendance_today.work_duration;
 
-        // EOD Card
         document.getElementById('eodBadge').textContent = data.eod_today.status;
         document.getElementById('eodWork').value = data.eod_today.work_summary || '';
         document.getElementById('eodCompleted').value = data.eod_today.completed_tasks || '';
         document.getElementById('eodChallenges').value = data.eod_today.challenges || '';
         document.getElementById('eodPlan').value = data.eod_today.tomorrow_plan || '';
 
-        // Task Stats
         document.getElementById('taskPending').textContent = data.task_stats.pending;
         document.getElementById('taskProgress').textContent = data.task_stats.in_progress;
         document.getElementById('taskCompleted').textContent = data.task_stats.completed;
 
-        // Checklist
         const clContainer = document.getElementById('checklistContainer');
         clContainer.innerHTML = data.checklist.map(item => `
           <div class="checklist-item">
             <div class="checklist-left">
-              <span>●</span> ${item.title}
+              <span>●</span> ${escapeHtml(item.title)}
             </div>
-            <span class="status-badge ${item.color}">${item.status}</span>
+            <span class="status-badge ${escapeHtml(item.color)}">${escapeHtml(item.status)}</span>
           </div>
         `).join('');
 
         loadAssets();
         loadAnnouncements();
         loadTasks();
+        if (currentUser && ['ADMIN', 'HR', 'MANAGER'].includes(currentUser.active_role)) {
+          loadAnalyticsAndReconciliation();
+        }
       } catch (e) {
         document.getElementById('errorBanner').style.display = 'flex';
       }
@@ -1439,31 +1761,37 @@
 
     async function doCheckIn() {
       const mode = document.getElementById('modalAttMode').value;
-      await fetch(`${API}/attendance/check-in`, {
+      const r = await fetch(`${API}/attendance/check-in`, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ employee_id: 'E-101', mode: mode })
+        body: JSON.stringify({ employee_id: currentUser.id, mode: mode })
       });
+      const res = await r.json();
+      if (!r.ok) { showToast(res.error || 'Check-in failed', 'error'); return; }
+      showToast('Checked in successfully');
       closeModal('attendanceModal');
       loadDashboard();
     }
 
     async function doCheckOut() {
-      await fetch(`${API}/attendance/check-out`, {
+      const r = await fetch(`${API}/attendance/check-out`, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ employee_id: 'E-101' })
+        body: JSON.stringify({ employee_id: currentUser.id })
       });
+      const res = await r.json();
+      if (!r.ok) { showToast(res.error || 'Check-out failed', 'error'); return; }
+      showToast(`Checked out (${res.work_duration})`);
       closeModal('attendanceModal');
       loadDashboard();
     }
 
     async function saveEod(status) {
-      await fetch(`${API}/eod`, {
+      const r = await fetch(`${API}/eod`, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          employee_id: 'E-101',
+          employee_id: currentUser.id,
           today_work: document.getElementById('eodWork').value,
           completed_tasks: document.getElementById('eodCompleted').value,
           challenges: document.getElementById('eodChallenges').value,
@@ -1471,12 +1799,15 @@
           status: status
         })
       });
+      const res = await r.json();
+      if (!r.ok) { showToast(res.error || 'Failed to save EOD', 'error'); return; }
+      showToast(`EOD ${status === 'Draft' ? 'draft saved' : 'submitted'}`);
       closeModal('eodModal');
       loadDashboard();
     }
 
     async function loadAssets() {
-      const r = await fetch(`${API}/assets?employee_id=E-101`);
+      const r = await fetch(`${API}/assets?employee_id=${encodeURIComponent(currentUser.id)}`);
       if (r.ok) {
         const assets = await r.json();
         const container = document.getElementById('assetsContainer');
@@ -1484,10 +1815,10 @@
           container.innerHTML = assets.map(a => `
             <div class="checklist-item">
               <div>
-                <div style="font-size:0.85rem; font-weight:700;">💻 ${a.asset_name}</div>
-                <div style="font-size:0.75rem; color:var(--text-muted);">ID: ${a.asset_code} · ${a.condition}</div>
+                <div style="font-size:0.85rem; font-weight:700;"><i class="fa-solid fa-laptop"></i> ${escapeHtml(a.asset_name)}</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">ID: ${escapeHtml(a.asset_code)} · ${escapeHtml(a.condition)}</div>
               </div>
-              <span class="status-badge green">${a.status}</span>
+              <span class="status-badge green">${escapeHtml(a.status)}</span>
             </div>
           `).join('');
         } else {
@@ -1500,95 +1831,197 @@
       const r = await fetch(`${API}/announcements`);
       if (r.ok) {
         const items = await r.json();
+        const annBadge = document.getElementById('annBadge');
+        if (annBadge) {
+          const unreadCount = items.filter(a => a.is_unread).length;
+          annBadge.textContent = `${unreadCount} unread`;
+        }
         const widget = document.getElementById('announcementsWidget');
-        widget.innerHTML = items.slice(0, 2).map(a => `
+        widget.innerHTML = items.length ? items.slice(0, 2).map(a => `
           <div class="checklist-item" style="align-items:flex-start;">
             <div>
-              <div style="font-size:0.85rem; font-weight:700;">${a.title}</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">${a.category} · ${a.published_date}</div>
+              <div style="font-size:0.85rem; font-weight:700;">${escapeHtml(a.title)}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(a.category)} · ${escapeHtml(a.published_date)}</div>
             </div>
             ${a.is_unread ? '<span class="status-badge orange">New</span>' : ''}
           </div>
-        `).join('');
+        `).join('') : '<p style="font-size:0.85rem; color:var(--text-muted);">No announcements yet.</p>';
 
         const fullList = document.getElementById('announcementsFullList');
-        fullList.innerHTML = items.map(a => `
+        fullList.innerHTML = items.length ? items.map(a => `
           <div class="checklist-item" style="margin-bottom:0.75rem; flex-direction:column; align-items:flex-start;">
             <div style="display:flex; justify-content:space-between; width:100%; margin-bottom:4px;">
-              <span style="font-size:0.95rem; font-weight:800;">${a.title}</span>
-              <span class="status-badge gray">${a.category}</span>
+              <span style="font-size:0.95rem; font-weight:800;">${escapeHtml(a.title)}</span>
+              <span class="status-badge gray">${escapeHtml(a.category)}</span>
             </div>
-            <p style="font-size:0.82rem; color:var(--text-muted);">${a.content}</p>
+            <p style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(a.content)}</p>
           </div>
-        `).join('');
+        `).join('') : '<p style="font-size:0.85rem; color:var(--text-muted);">No announcements available.</p>';
       }
     }
 
     async function loadTasks() {
-      const r = await fetch(`${API}/tasks?employee_id=E-101`);
+      const r = await fetch(`${API}/tasks?employee_id=${encodeURIComponent(currentUser.id)}`);
       if (r.ok) {
         const tasks = await r.json();
         const list = document.getElementById('tasksModalList');
-        list.innerHTML = tasks.map(t => `
+        list.innerHTML = tasks.length ? tasks.map(t => `
           <div class="checklist-item" style="margin-bottom:0.75rem;">
             <div>
-              <div style="font-weight:700; font-size:0.9rem;">${t.title}</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">${t.description} · Due: ${t.due_date}</div>
+              <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(t.title)}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(t.description)} · Due: ${escapeHtml(t.due_date)}</div>
             </div>
-            <span class="status-badge ${t.status === 'Completed' ? 'green' : 'orange'}">${t.status}</span>
+            <span class="status-badge ${t.status === 'Completed' ? 'green' : 'orange'}">${escapeHtml(t.status)}</span>
           </div>
-        `).join('');
+        `).join('') : '<p style="font-size:0.85rem; color:var(--text-muted);">No tasks assigned.</p>';
+      }
+    }
+
+    async function loadAndOpenSalaryModal() {
+      try {
+        const r = await fetch(`${API}/salary-slip?employee_id=${encodeURIComponent(currentUser.id)}`);
+        if (!r.ok) {
+          showToast('Unable to load salary slip', 'error');
+          return;
+        }
+        const s = await r.json();
+        document.getElementById('salaryModalTitle').textContent = `Salary Slip — ${s.month || 'Current'}`;
+        document.getElementById('salBasic').textContent = `AED ${Number(s.basic_salary || 0).toLocaleString(undefined, {minimumFractionDigits:2})}`;
+        document.getElementById('salAllowances').textContent = `AED ${Number(s.allowances || 0).toLocaleString(undefined, {minimumFractionDigits:2})}`;
+        document.getElementById('salCommissions').textContent = `+ AED ${Number(s.commissions_aed || 0).toLocaleString(undefined, {minimumFractionDigits:2})}`;
+        document.getElementById('salDeductions').textContent = `- AED ${Number(s.deductions || 0).toLocaleString(undefined, {minimumFractionDigits:2})}`;
+        document.getElementById('salNet').textContent = `AED ${Number(s.net_salary || 0).toLocaleString(undefined, {minimumFractionDigits:2})}`;
+        openModal('salaryModal');
+      } catch (err) {
+        showToast('Network error loading salary slip', 'error');
+      }
+    }
+
+    async function loadAnalyticsAndReconciliation() {
+      try {
+        const [anaRes, recRes] = await Promise.all([
+          fetch(`${API}/analytics`),
+          fetch('/api/reconciliation')
+        ]);
+        if (anaRes.ok) {
+          const ana = await anaRes.json();
+          document.getElementById('anaTotalComm').textContent = Number(ana.total_commissions_aed || 0).toLocaleString();
+          document.getElementById('anaQuarantine').textContent = ana.quarantined_events ?? 0;
+          const lb = document.getElementById('anaLeaderboard');
+          const top = (ana.commissions_leaderboard || []).filter(x => x.total_aed > 0).sort((a, b) => b.total_aed - a.total_aed).slice(0, 4);
+          lb.innerHTML = top.length ? top.map(x => `
+            <div class="checklist-item" style="padding:6px 10px;">
+              <span style="font-size:0.82rem; font-weight:600;">${escapeHtml(x.name)} (${escapeHtml(x.employee_id)})</span>
+              <span style="font-size:0.82rem; font-weight:700; color:var(--primary);">AED ${Number(x.total_aed).toLocaleString()} (${x.deals_count})</span>
+            </div>
+          `).join('') : '<div style="font-size:0.8rem; color:var(--text-muted);">No commissions recorded yet.</div>';
+        }
+        const recEl = document.getElementById('anaReconcileStatus');
+        if (recRes.status === 200) {
+          recEl.textContent = 'OK';
+          recEl.style.color = 'var(--success)';
+        } else if (recRes.status === 409) {
+          recEl.textContent = 'MISMATCH';
+          recEl.style.color = 'var(--warning)';
+        } else {
+          recEl.textContent = 'CRM Offline';
+          recEl.style.color = 'var(--danger)';
+        }
+      } catch (e) {
+        console.debug('Analytics load skipped', e);
       }
     }
 
     async function applyLeave() {
-      await fetch(`${API}/leaves`, {
+      const r = await fetch(`${API}/leaves`, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          employee_id: 'E-101',
+          employee_id: currentUser.id,
           leave_type: document.getElementById('leaveType').value,
           start_date: document.getElementById('leaveStart').value,
           end_date: document.getElementById('leaveEnd').value,
           reason: document.getElementById('leaveReason').value
         })
       });
-      alert('Leave application submitted!');
+      const res = await r.json();
+      if (!r.ok) { showToast(res.error || 'Failed to submit leave', 'error'); return; }
+      showToast('Leave application submitted!');
       closeModal('leaveModal');
     }
 
     async function claimExpense() {
-      await fetch(`${API}/expenses`, {
+      const r = await fetch(`${API}/expenses`, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          employee_id: 'E-101',
+          employee_id: currentUser.id,
           expense_type: document.getElementById('expType').value,
           amount_aed: document.getElementById('expAmount').value,
           description: document.getElementById('expDesc').value
         })
       });
-      alert('Expense claim submitted!');
+      const res = await r.json();
+      if (!r.ok) { showToast(res.error || 'Failed to submit expense', 'error'); return; }
+      showToast('Expense claim submitted!');
       closeModal('expenseModal');
     }
 
     async function saveProfile() {
-      await fetch(`${API}/profile`, {
+      const r = await fetch(`${API}/profile`, {
         method: 'PUT',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          employee_id: 'E-101',
+          employee_id: currentUser.id,
+          email: document.getElementById('pEmail').value,
           dob: document.getElementById('pDob').value,
           gender: document.getElementById('pGender').value,
           permanent_address: document.getElementById('pAddress').value,
-          bio: document.getElementById('pBio').value
+          bio: document.getElementById('pBio').value,
+          notification_preferences: {
+              email_notifications: document.getElementById('prefEmail').checked,
+              task_assignments: document.getElementById('prefTask').checked,
+              leave_updates: document.getElementById('prefLeave').checked,
+              crm_updates: document.getElementById('prefCrm').checked
+          }
         })
       });
-      alert('Profile settings saved successfully!');
+      const res = await r.json();
+      if (!r.ok) { showToast(res.error || 'Failed to save profile', 'error'); return; }
+      showToast('Profile settings saved successfully!');
       closeModal('profileModal');
     }
 
-    // Modal & Sidebar Controls
+    async function loadAndOpenProfileModal() {
+      try {
+        const res = await fetch(`${API}/profile?employee_id=${encodeURIComponent(currentUser.id)}`);
+        const data = await res.json();
+
+        document.getElementById('pEmail').value = currentUser.email || '';
+        document.getElementById('pDob').value = data.dob || '';
+        document.getElementById('pGender').value = data.gender || '';
+        document.getElementById('pAddress').value = data.permanent_address || '';
+        document.getElementById('pBio').value = data.bio || '';
+
+        document.getElementById('profName').textContent = currentUser.username;
+        document.getElementById('profRole').textContent = ALL_ROLES_META[currentUser.active_role]?.title || 'Employee';
+        document.querySelector('.user-mini-avatar').textContent = document.querySelector('.avatar-circle').textContent;
+
+        if (currentUser.active_role === 'CLIENT' || currentUser.active_role === 'SALES') {
+            document.querySelector('[onclick="switchTab(\'jobTab\')"]').style.display = 'none';
+            document.querySelector('[onclick="switchTab(\'identityTab\')"]').style.display = 'none';
+            document.querySelector('[onclick="switchTab(\'bankTab\')"]').style.display = 'none';
+        } else {
+            document.querySelector('[onclick="switchTab(\'jobTab\')"]').style.display = 'block';
+            document.querySelector('[onclick="switchTab(\'identityTab\')"]').style.display = 'block';
+            document.querySelector('[onclick="switchTab(\'bankTab\')"]').style.display = 'block';
+        }
+      } catch (err) {
+        console.error('Failed to load profile', err);
+      }
+      openModal('profileModal');
+    }
+
     function openModal(id) {
       document.getElementById(id).classList.add('active');
     }
@@ -1601,18 +2034,207 @@
       document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
       document.getElementById(tabId).style.display = 'block';
-      event.target.classList.add('active');
+      if (window.event && window.event.target) window.event.target.classList.add('active');
     }
 
     function switchNav(name) {
       document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-      event.target.closest('.nav-link').classList.add('active');
+      if (window.event && window.event.target) {
+        const link = window.event.target.closest('.nav-link');
+        if (link) link.classList.add('active');
+      }
     }
 
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
     }
 
+    const ALL_ROLES_META = {
+      'ADMIN': { name: 'Admin', icon: '<i class="fa-solid fa-crown"></i>', title: 'System Administrator' },
+      'HR': { name: 'HR', icon: '<i class="fa-solid fa-users"></i>', title: 'HR Director' },
+      'MANAGER': { name: 'Manager', icon: '<i class="fa-solid fa-chart-line"></i>', title: 'Engineering Lead' },
+      'EMPLOYEE': { name: 'Employee', icon: '<i class="fa-solid fa-user"></i>', title: 'Software Engineer' },
+      'SALES': { name: 'Sales / CRM', icon: '<i class="fa-solid fa-briefcase"></i>', title: 'Senior Sales Manager' },
+      'CLIENT': { name: 'Client Portal', icon: '<i class="fa-solid fa-folder"></i>', title: 'Client Representative' }
+    };
+
+    let currentUser = null;
+
+    function initRoleSystem() {
+      const userId = localStorage.getItem('user_id');
+      if (!userId) {
+          window.location.href = '/login';
+          return;
+      }
+
+      let roles = [];
+      try {
+          roles = JSON.parse(localStorage.getItem('user_roles') || '[]');
+      } catch(e) {
+          roles = ['EMPLOYEE'];
+      }
+
+      currentUser = {
+          id: userId,
+          username: localStorage.getItem('user_name'),
+          active_role: localStorage.getItem('user_role'),
+          email: localStorage.getItem('user_email'),
+          authorized_roles: roles
+      };
+
+      const nameElem = document.querySelector('.user-name');
+      if (nameElem && currentUser.username) nameElem.textContent = currentUser.username;
+
+      const initialsElem = document.querySelector('.avatar-circle');
+      if (initialsElem && currentUser.username) {
+          const names = currentUser.username.split(' ');
+          initialsElem.textContent = (names[0][0] + (names[1] ? names[1][0] : '')).toUpperCase();
+      }
+
+      renderRoleSwitcher();
+      applyActiveRolePermissions();
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = '/logout';
+    }
+
+    function toggleRoleSwitcher(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('roleSwitcherMenu');
+      menu.classList.toggle('active');
+    }
+
+    async function selectRoleWorkspace(role) {
+      if (!currentUser.authorized_roles.includes(role) && !currentUser.authorized_roles.includes('ADMIN')) {
+        showToast('Unauthorized: You do not possess access to the ' + role + ' workspace.', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API}/user/switch-role`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ user_id: currentUser.id, role: role })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Role switch failed', 'error');
+          return;
+        }
+        if (role === 'SALES') {
+          window.location.href = data.sso_url || '{{ salesflow_url }}/';
+          return;
+        }
+      } catch (e) {
+        if (role === 'SALES') {
+          window.location.href = '{{ salesflow_url }}/';
+          return;
+        }
+      }
+
+      currentUser.active_role = role;
+      localStorage.setItem('user_role', role);
+      document.getElementById('roleSwitcherMenu').classList.remove('active', 'show');
+      renderRoleSwitcher();
+      applyActiveRolePermissions();
+      loadDashboard();
+    }
+
+    function renderRoleSwitcher() {
+      const activeMeta = ALL_ROLES_META[currentUser.active_role] || ALL_ROLES_META['EMPLOYEE'];
+      const badgeIcon = document.getElementById('roleBadgeIcon');
+      const badgeText = document.getElementById('roleBadgeText');
+      if(badgeIcon) badgeIcon.innerHTML = activeMeta.icon;
+      if(badgeText) badgeText.textContent = activeMeta.name;
+
+      const menuContainer = document.getElementById('roleMenuItems');
+      if (!menuContainer) return;
+      menuContainer.innerHTML = '';
+
+      const switcherBtn = document.querySelector('.service-switcher-btn');
+      if (currentUser.authorized_roles.length <= 1 && !currentUser.authorized_roles.includes('ADMIN')) {
+          if (switcherBtn) switcherBtn.style.display = 'none';
+          return;
+      } else {
+          if (switcherBtn) switcherBtn.style.display = 'flex';
+      }
+
+      currentUser.authorized_roles.forEach(role => {
+        const meta = ALL_ROLES_META[role];
+        if (!meta) return;
+        const item = document.createElement('div');
+        item.className = 'service-switcher-item' + (role === currentUser.active_role ? ' active' : '');
+        item.onclick = () => selectRoleWorkspace(role);
+        item.innerHTML = `<span style="font-size:1.1rem">${meta.icon}</span> <span>${escapeHtml(meta.name)}</span> ${role === currentUser.active_role ? '<span style="margin-left:auto; font-size:0.8rem"><i class="fa-solid fa-check"></i></span>' : ''}`;
+        menuContainer.appendChild(item);
+      });
+    }
+
+    function applyActiveRolePermissions() {
+      const role = currentUser.active_role;
+      const navLinks = document.querySelectorAll('.sidebar .nav-link');
+
+      const PERMITTED_NAV = {
+        'ADMIN': ['dashboard', 'employees', 'attendance', 'leave', 'tasks', 'expenses', 'claims', 'salary', 'eod', 'reports', 'announcements', 'settings'],
+        'HR': ['dashboard', 'employees', 'attendance', 'leave', 'tasks', 'expenses', 'claims', 'reports', 'announcements', 'settings'],
+        'EMPLOYEE': ['dashboard', 'attendance', 'leave', 'tasks', 'expenses', 'claims', 'salary', 'eod', 'settings'],
+        'MANAGER': ['dashboard', 'employees', 'attendance', 'leave', 'tasks', 'reports', 'announcements'],
+        'SALES': ['dashboard', 'deals', 'agents', 'customers', 'activities', 'tasks', 'pipeline', 'reports', 'outbox', 'settings'],
+        'CLIENT': ['dashboard', 'projects', 'updates', 'messages', 'settings']
+      };
+
+      const allowed = PERMITTED_NAV[role] || PERMITTED_NAV['EMPLOYEE'];
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const sectionId = href.replace('#', '');
+        if (allowed.includes(sectionId) || role === 'ADMIN') {
+          link.style.display = 'flex';
+        } else {
+          link.style.display = 'none';
+        }
+      });
+
+      const dashboardWidgets = document.querySelectorAll('[data-section]');
+      dashboardWidgets.forEach(widget => {
+        const sectionId = widget.getAttribute('data-section');
+        if (allowed.includes(sectionId) || role === 'ADMIN') {
+          widget.style.display = '';
+        } else {
+          widget.style.display = 'none';
+        }
+      });
+
+      const metaElem = document.getElementById('bannerMeta');
+      if (metaElem) {
+        const roleMeta = ALL_ROLES_META[role];
+        metaElem.textContent = `Engineering | ${roleMeta ? roleMeta.title : 'Workspace'} | ${new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}`;
+      }
+    }
+
+    const origFetch = window.fetch;
+    window.fetch = function(url, options = {}) {
+      options.headers = options.headers || {};
+      if (currentUser) {
+        if (options.headers instanceof Headers) {
+          options.headers.set('X-User-Role', currentUser.active_role);
+          options.headers.set('X-User-Id', currentUser.id);
+        } else {
+          options.headers['X-User-Role'] = currentUser.active_role;
+          options.headers['X-User-Id'] = currentUser.id;
+        }
+      }
+      return origFetch(url, options);
+    };
+
+    window.addEventListener('click', () => {
+      const menu = document.getElementById('roleSwitcherMenu');
+      if (menu) menu.classList.remove('active');
+    });
+
+    initRoleSystem();
     loadDashboard();
   </script>
 </body>

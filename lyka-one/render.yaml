@@ -1,0 +1,73 @@
+databases:
+  - name: lyka-hrms-db
+    plan: free
+    databaseName: lyka_hrms
+    user: lyka_hrms_user
+
+  - name: lyka-salesflow-db
+    plan: free
+    databaseName: lyka_salesflow
+    user: lyka_salesflow_user
+
+services:
+  - type: web
+    name: lyka-hrms
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m hrms.seed && gunicorn "hrms.app:create_app()" --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lyka-hrms-db
+          property: connectionString
+      - key: HRMS_URL
+        fromService:
+          type: web
+          name: lyka-hrms
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: SALESFLOW_URL
+        fromService:
+          type: web
+          name: lyka-salesflow
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: FRONTEND_URL
+        value: "*"
+
+  - type: web
+    name: lyka-salesflow
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m salesflow.seed && gunicorn "salesflow.app:create_app()" --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lyka-salesflow-db
+          property: connectionString
+      - key: HRMS_URL
+        fromService:
+          type: web
+          name: lyka-hrms
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: SALESFLOW_URL
+        fromService:
+          type: web
+          name: lyka-salesflow
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: FRONTEND_URL
+        value: "*"

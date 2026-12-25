@@ -3,54 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CRM (SalesFlow) — Enterprise Dashboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <title>CRM (SalesFlow) — Enterprise Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-primary: #FFFFFF;
-      --bg-secondary: #F8FAFC;
+      --primary: #7C3AED;
+      --primary-hover: #6D28D9;
+      --primary-light: #F3E8FF;
+      --secondary-bg: #F3F4F6;
       --card-bg: #FFFFFF;
-      --border-color: #E2E8F0;
-      --text-primary: #0F172A;
-      --text-secondary: #64748B;
-      --accent-blue: #2563EB;
-      --accent-blue-light: #EFF6FF;
-      --accent-blue-hover: #1D4ED8;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
       --success: #10B981;
-      --success-light: #ECFDF5;
+      --success-bg: #D1FAE5;
       --warning: #F59E0B;
-      --warning-light: #FFFBEB;
+      --warning-bg: #FEF3C7;
       --danger: #EF4444;
-      --danger-light: #FEF2F2;
+      --danger-bg: #FEE2E2;
+      --card-radius: 8px;
+      --btn-radius: 6px;
       --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-      --radius: 8px;
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      min-height: 100vh;
+      background-color: var(--secondary-bg);
+      color: var(--text-main);
+      height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
     /* Top Navigation Header */
-    .top-header {
-      background: var(--bg-primary);
+    header {
+      background: var(--card-bg);
       border-bottom: 1px solid var(--border-color);
-      height: 64px;
+      position: relative;
+      z-index: 40;
       padding: 0 1.5rem;
+      height: 64px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 40;
     }
 
     .header-left {
@@ -62,7 +65,7 @@
     .menu-toggle {
       background: none;
       border: none;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 1.25rem;
       cursor: pointer;
       display: none;
@@ -76,106 +79,158 @@
       text-decoration: none;
     }
 
-    .logo-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .brand-title-group {
       display: flex;
       flex-direction: column;
     }
 
     .brand-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
       line-height: 1.2;
+      letter-spacing: -0.3px;
     }
 
     .brand-subtitle {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
+      font-size: 0.7rem;
+      color: var(--text-muted);
       font-weight: 500;
     }
 
     /* Service Switcher */
-    .service-switcher {
+    .service-switcher-dropdown {
+      position: relative;
+      margin-left: 1rem;
+    }
+    
+    .service-switcher-btn {
       display: flex;
-      background: #F1F5F9;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 2px;
-      margin-left: 1.5rem;
-    }
-
-    .switcher-btn {
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-      border: none;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
-    }
-
-    .switcher-btn.active {
-      background: var(--accent-blue);
-      color: #FFFFFF;
       box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+      height: 40px;
     }
 
-    .switcher-btn.inactive {
-      color: var(--text-secondary);
-      background: transparent;
+    .service-switcher-btn:hover {
+      background: var(--secondary-bg);
     }
-
-    .switcher-btn.inactive:hover {
-      color: var(--text-primary);
+    
+    .service-switcher-menu {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      width: 210px;
+      display: none;
+      flex-direction: column;
+      z-index: 100;
+      overflow: hidden;
+    }
+    
+    .service-switcher-menu.show {
+      display: flex;
+    }
+    
+    .service-switcher-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    
+    .service-switcher-item:hover {
+      background: var(--secondary-bg);
+    }
+    
+    .service-switcher-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    
+    .service-switcher-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
-    .header-icon-btn {
+    .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-color);
-      background: var(--bg-primary);
-      color: var(--text-secondary);
+      background: var(--card-bg);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      font-size: 0.95rem;
       transition: all 0.2s;
     }
 
-    .header-icon-btn:hover {
-      background: var(--bg-secondary);
-      color: var(--text-primary);
+    .icon-btn:hover {
+      background: var(--secondary-bg);
+      color: var(--text-main);
     }
 
-    .user-profile {
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .user-avatar-btn {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 4px 8px;
-      border-radius: 8px;
+      padding: 3px 6px;
+      border-radius: 20px;
       cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .user-avatar-btn:hover {
+      background: var(--secondary-bg);
     }
 
     .avatar-circle {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: var(--accent-blue-light);
-      color: var(--accent-blue);
+      background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+      color: #FFFFFF;
       font-weight: 700;
       font-size: 0.8rem;
       display: flex;
@@ -185,25 +240,30 @@
 
     .user-name {
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-weight: 700;
+      color: var(--text-main);
     }
 
     /* App Layout */
     .app-layout {
       display: flex;
       flex: 1;
+      height: calc(100vh - 64px);
+      overflow: hidden;
     }
 
-    /* Sidebar */
+    /* Left Sidebar Navigation (10 CRM Items) */
     .sidebar {
-      width: 240px;
-      background: var(--bg-primary);
+      width: 250px;
+      background: var(--card-bg);
       border-right: 1px solid var(--border-color);
       padding: 1.25rem 0.75rem;
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      flex-shrink: 0;
+      height: 100%;
+      overflow-y: auto;
       transition: transform 0.3s ease;
     }
 
@@ -212,54 +272,179 @@
       align-items: center;
       gap: 0.75rem;
       padding: 0.65rem 0.85rem;
-      border-radius: 6px;
-      color: var(--text-secondary);
+      border-radius: 10px;
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: all 0.15s;
     }
 
     .nav-link:hover {
-      background: var(--bg-secondary);
-      color: var(--text-primary);
+      background: var(--secondary-bg);
+      color: var(--text-main);
     }
 
     .nav-link.active {
-      background: var(--accent-blue-light);
-      color: var(--accent-blue);
-      font-weight: 600;
-      border-left: 3px solid var(--accent-blue);
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: none;
+      border-left: 3px solid var(--primary);
+      padding-left: calc(0.85rem - 3px);
+    }
+
+    .nav-link.active .nav-icon {
+      color: var(--primary);
     }
 
     .nav-icon {
       font-size: 1rem;
+      width: 20px;
+      text-align: center;
     }
 
-    /* Main Area */
-    .main-content {
+    /* Main Content Container */
+    .main-container {
       flex: 1;
-      padding: 1.75rem 2rem;
-      max-width: 1300px;
+      padding: 1.5rem 2rem;
+      max-width: 1320px;
       width: 100%;
+      margin: 0 auto;
+      height: 100%;
+      overflow-y: auto;
+      min-width: 0;
     }
 
-    /* Dashboard Header */
-    .page-header {
+    /* CRM Workspace Header Banner */
+    .employee-banner {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      padding: 1.5rem;
       margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
     }
 
-    .page-title {
-      font-size: 1.4rem;
+    .banner-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.25rem;
+    }
+
+    .banner-name {
+      font-size: 1.2rem;
       font-weight: 700;
-      color: var(--text-primary);
+      color: var(--text-main);
       letter-spacing: -0.3px;
     }
 
-    .page-subtitle {
+    .banner-meta {
       font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-top: 0.2rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    .banner-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-pill {
+      text-align: center;
+      padding: 0.5rem 1rem;
+      background: var(--secondary-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      min-width: 85px;
+    }
+
+    .stat-pill .num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-pill .lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* 6 Quick Action Cards */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 120px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .card-arrow {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .quick-card:hover .card-arrow {
+      transform: translateX(4px);
+      color: var(--primary);
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     /* Stats Grid */
@@ -267,99 +452,103 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
-    .stat-card {
+    .stat-card-item {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius);
+      border-radius: var(--card-radius);
       padding: 1.25rem;
       box-shadow: var(--shadow-sm);
     }
 
-    .stat-head {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+    .stat-card-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    .stat-val {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin: 0.35rem 0 0.15rem 0;
+    .stat-card-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0.3rem 0 0.15rem 0;
     }
 
-    .stat-desc {
+    .stat-card-sub {
       font-size: 0.75rem;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
     /* Section Cards */
     .card-panel {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius);
+      border-radius: var(--card-radius);
       padding: 1.5rem;
       margin-bottom: 1.5rem;
       box-shadow: var(--shadow-sm);
     }
 
-    .card-panel-header {
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1rem;
     }
 
-    .card-panel-title {
-      font-size: 1rem;
+    .card-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .card-title-lg {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--btn-radius);
       font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    /* Quick Actions Row */
-    .action-btns-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-
-    .btn {
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
       font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid transparent;
       cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
+      transition: background 0.2s;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.4rem;
     }
 
-    .btn-blue {
-      background: var(--accent-blue);
-      color: #FFFFFF;
+    .btn-primary:hover {
+      background: var(--primary-hover);
     }
 
-    .btn-blue:hover {
-      background: var(--accent-blue-hover);
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--btn-radius);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
     }
 
-    .btn-outline {
-      background: var(--bg-primary);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-secondary);
+    .btn-secondary:hover {
+      background: var(--secondary-bg);
     }
 
     /* Tables */
@@ -376,11 +565,11 @@
     }
 
     th {
-      background: var(--bg-secondary);
-      color: var(--text-secondary);
+      background: var(--secondary-bg);
+      color: var(--text-muted);
       padding: 0.75rem 1rem;
-      font-weight: 600;
-      font-size: 0.75rem;
+      font-weight: 700;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       border-bottom: 1px solid var(--border-color);
@@ -389,7 +578,7 @@
     td {
       padding: 0.85rem 1rem;
       border-bottom: 1px solid var(--border-color);
-      color: var(--text-primary);
+      color: var(--text-main);
     }
 
     tr:last-child td {
@@ -399,16 +588,46 @@
     .status-badge {
       padding: 3px 10px;
       border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       display: inline-block;
     }
 
-    .status-badge.green { background: var(--success-light); color: var(--success); }
-    .status-badge.amber { background: var(--warning-light); color: var(--warning); }
-    .status-badge.red { background: var(--danger-light); color: var(--danger); }
+    .status-badge.purple { background: var(--primary-light); color: var(--primary); }
+    .status-badge.green { background: var(--success-bg); color: var(--success); }
+    .status-badge.orange { background: var(--warning-bg); color: var(--warning); }
+    .status-badge.red { background: var(--danger-bg); color: var(--danger); }
 
-    /* Form Container */
+    /* Pipeline Stages */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+
+    }
+
+    @media (max-width: 992px) {
+      .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pipeline-col {
+      background: var(--secondary-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .pipeline-head {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Forms */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -423,39 +642,112 @@
     }
 
     .form-group label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
       text-transform: uppercase;
     }
 
-    .form-input {
-      padding: 0.55rem 0.85rem;
-      border-radius: 6px;
+    .form-control {
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--btn-radius);
       border: 1px solid var(--border-color);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-size: 0.85rem;
+      background: var(--card-bg);
+      color: var(--text-main);
       font-family: inherit;
+      font-size: 0.88rem;
       outline: none;
     }
 
-    .form-input:focus {
-      border-color: var(--accent-blue);
+    .form-control:focus {
+      border-color: var(--primary);
     }
 
     .result-box {
-      background: var(--bg-secondary);
+      background: var(--secondary-bg);
       border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
       font-family: monospace;
       font-size: 0.8rem;
       margin-top: 1rem;
       display: none;
+      white-space: pre-wrap;
     }
 
-    /* Grid Layouts */
+    /* Modals System */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      background: var(--secondary-bg);
+    }
+
+    /* Two Col */
     .dashboard-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -466,157 +758,423 @@
       .dashboard-two-col { grid-template-columns: 1fr; }
       .sidebar {
         position: fixed;
-        left: -240px;
+        left: -250px;
         top: 64px;
         bottom: 0;
+        height: auto;
         z-index: 30;
       }
-      .sidebar.open { transform: translateX(240px); }
+      .sidebar.open { transform: translateX(250px); }
       .menu-toggle { display: block; }
+    }
+
+    /* Table row hover */
+    tr:hover td { background: #FAFAFA; }
+
+    /* Skeleton loader */
+    .skeleton {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E9EBEE 50%, #F3F4F6 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 4px;
+      min-height: 14px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    /* Role Switcher Styles */
+    .role-switcher-dropdown {
+      position: relative;
+    }
+
+    .role-switcher-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      border-radius: var(--btn-radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-switcher-btn:hover {
+      background: #EDE9FE;
+      border-color: var(--primary);
+    }
+
+    .role-switcher-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow-md);
+      width: 220px;
+      padding: 0.5rem;
+      z-index: 100;
+      display: none;
+    }
+
+    .role-switcher-menu.active, .role-switcher-menu.show {
+      display: block;
+    }
+
+    .role-menu-header {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.35rem 0.65rem;
+      margin-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .role-switcher-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .role-switcher-item:hover {
+      background: var(--secondary-bg);
+      color: var(--primary);
+    }
+
+    .role-switcher-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Header -->
-  <header class="top-header">
+  <!-- Top Header Navigation -->
+  <header>
     <div class="header-left">
-      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
       
       <a href="#" class="brand-box">
-        <div class="logo-container">
-          <!-- CRM Logo: Growth chart + upward arrow -->
-          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="8" fill="#2563EB"/>
-            <rect x="8" y="24" width="4" height="9" rx="1" fill="#FFFFFF" opacity="0.75"/>
-            <rect x="15" y="19" width="4" height="14" rx="1" fill="#FFFFFF" opacity="0.88"/>
-            <rect x="22" y="14" width="4" height="19" rx="1" fill="#FFFFFF"/>
-            <rect x="29" y="9" width="4" height="24" rx="1" fill="#FFFFFF"/>
-            <path d="M 7 22 Q 18 18 31 7" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
-            <path d="M 24 7 H 32 V 15" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+        <!-- CRM Vector Logo: Growth chart + upward arrow -->
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#7C3AED"/>
+          <rect x="8" y="24" width="4" height="9" rx="1" fill="#FFFFFF" opacity="0.75"/>
+          <rect x="15" y="19" width="4" height="14" rx="1" fill="#FFFFFF" opacity="0.88"/>
+          <rect x="22" y="14" width="4" height="19" rx="1" fill="#FFFFFF"/>
+          <rect x="29" y="9" width="4" height="24" rx="1" fill="#FFFFFF"/>
+          <path d="M 7 22 Q 18 18 31 7" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 24 7 H 32 V 15" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <div class="brand-title-group">
           <span class="brand-title">CRM</span>
           <span class="brand-subtitle">SalesFlow</span>
         </div>
       </a>
 
-      <!-- Service Switcher -->
-      <div class="service-switcher">
-        <button class="switcher-btn active">CRM (SalesFlow)</button>
-        <a href="http://127.0.0.1:5001/" class="switcher-btn inactive">HRMS</a>
+      <!-- Service Switcher Dropdown -->
+      <div class="service-switcher-dropdown">
+        <button class="service-switcher-btn" onclick="toggleServiceSwitcher(event)">
+          <span class="service-switcher-icon">
+            <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#7C3AED"/><rect x="8" y="24" width="4" height="9" rx="1" fill="#FFFFFF" opacity="0.75"/><rect x="15" y="19" width="4" height="14" rx="1" fill="#FFFFFF" opacity="0.88"/><rect x="22" y="14" width="4" height="19" rx="1" fill="#FFFFFF"/><rect x="29" y="9" width="4" height="24" rx="1" fill="#FFFFFF"/><path d="M 7 22 Q 18 18 31 7" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round"/><path d="M 24 7 H 32 V 15" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          CRM / SalesFlow
+          <span style="font-size: 0.6rem; margin-left: 4px; color: var(--text-muted)">▼</span>
+        </button>
+        <div class="service-switcher-menu" id="serviceSwitcherMenu">
+          <a href="#" class="service-switcher-item active">
+            <span class="service-switcher-icon">
+              <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#7C3AED"/><rect x="8" y="24" width="4" height="9" rx="1" fill="#FFFFFF" opacity="0.75"/><rect x="15" y="19" width="4" height="14" rx="1" fill="#FFFFFF" opacity="0.88"/><rect x="22" y="14" width="4" height="19" rx="1" fill="#FFFFFF"/><rect x="29" y="9" width="4" height="24" rx="1" fill="#FFFFFF"/><path d="M 7 22 Q 18 18 31 7" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round"/><path d="M 24 7 H 32 V 15" stroke="#F3E8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <i class="fa-solid fa-check"></i> CRM / SalesFlow
+          </a>
+          <a href="{{ hrms_url }}/" class="service-switcher-item">
+            <span class="service-switcher-icon">
+              <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#7C3AED"/><circle cx="20" cy="15" r="4" fill="#FFFFFF"/><path d="M 12 28 C 12 24 16 22 20 22 C 24 22 28 24 28 28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/><path d="M 9 9 L 16 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="31" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/><path d="M 31 9 L 24 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/></svg>
+            </span>
+            HRMS
+          </a>
+        </div>
       </div>
     </div>
 
     <div class="header-right">
-      <button class="header-icon-btn" title="Notifications">🔔</button>
-      <div class="user-profile">
-        <div class="avatar-circle">AD</div>
-        <span class="user-name">Admin</span>
-        <span style="font-size:0.7rem; color:var(--text-secondary)">▼</span>
+      <button class="icon-btn" title="Theme"><i class="fa-solid fa-sun"></i></button>
+      <button class="icon-btn" onclick="scrollToSection('outbox')" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+      <button class="icon-btn" onclick="scrollToSection('actions')" title="Messages"><i class="fa-solid fa-message"></i></button>
+
+      <div class="status-indicator">
+        <span>●</span> Active
       </div>
+
+      <!-- Role / User Profile Workspace Selector -->
+      <div class="role-switcher-dropdown">
+        <button class="role-switcher-btn" id="roleSwitcherBtn" onclick="toggleRoleSwitcher(event)" title="Switch Active Workspace Role">
+          <div class="avatar-circle" id="headerAvatarCircle">GK</div>
+          <span class="user-name" id="headerUserName">GOKUL</span>
+          <span class="role-badge-icon" id="roleBadgeIcon" style="display:inline-flex; align-items:center;"><i class="fa-solid fa-briefcase"></i></span>
+          <span id="roleBadgeText" style="font-size:0.75rem; font-weight:700; color:var(--primary);">SALES</span>
+          <span style="font-size: 0.65rem; margin-left: 2px; color: var(--text-muted)">▼</span>
+        </button>
+        <div class="role-switcher-menu" id="roleSwitcherMenu">
+          <div class="role-menu-header">Authorized Workspaces</div>
+          <div id="roleMenuItems"></div>
+        </div>
+      </div>
+      
+      <button class="icon-btn" onclick="logout()" title="Logout" style="color:var(--danger)"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
   </header>
 
   <div class="app-layout">
-    <!-- Light Sidebar Navigation -->
+    <!-- Left Sidebar Navigation (10 Items) -->
     <aside class="sidebar" id="sidebar">
-      <a href="#dashboard" class="nav-link active">
-        <span class="nav-icon">📊</span> Dashboard
-      </a>
-      <a href="#deals" class="nav-link">
-        <span class="nav-icon">🏷️</span> Deals
-      </a>
-      <a href="#agents" class="nav-link">
-        <span class="nav-icon">👤</span> Agents
-      </a>
-      <a href="#outbox" class="nav-link">
-        <span class="nav-icon">📤</span> Outbox
-      </a>
-      <a href="#actions" class="nav-link">
-        <span class="nav-icon">⚡</span> Quick Actions
-      </a>
+      <a href="#dashboard" class="nav-link active" onclick="switchNav('dashboard')"><span class="nav-icon">▪</span> Dashboard</a>
+      <a href="#deals" class="nav-link" onclick="switchNav('deals')"><span class="nav-icon">◆</span> Deals</a>
+      <a href="#agents" class="nav-link" onclick="switchNav('agents')"><span class="nav-icon">◉</span> Agents</a>
+      <a href="#customers" class="nav-link" onclick="switchNav('customers')"><span class="nav-icon">◎</span> Customers</a>
+      <a href="#activities" class="nav-link" onclick="switchNav('activities')"><span class="nav-icon">◈</span> Activities</a>
+      <a href="#tasks" class="nav-link" onclick="switchNav('tasks')"><span class="nav-icon">◇</span> Tasks</a>
+      <a href="#pipeline" class="nav-link" onclick="switchNav('pipeline')"><span class="nav-icon">▲</span> Pipeline</a>
+      <a href="#reports" class="nav-link" onclick="switchNav('reports')"><span class="nav-icon">▸</span> Reports</a>
+      <a href="#outbox" class="nav-link" onclick="switchNav('outbox')"><span class="nav-icon">▹</span> Outbox</a>
+      <a href="#settings" class="nav-link" onclick="switchNav('settings')"><span class="nav-icon">◦</span> Settings</a>
     </aside>
 
-    <!-- Main Workspace -->
-    <main class="main-content">
+    <!-- Main Workspace Container -->
+    <main class="main-container">
       
-      <!-- Page Header -->
-      <div class="page-header">
-        <h1 class="page-title">CRM Dashboard</h1>
-        <p class="page-subtitle">SalesFlow — Manage agents, deals and event delivery.</p>
-      </div>
-
-      <!-- Quick Action Buttons -->
-      <div class="action-btns-row">
-        <button class="btn btn-blue" onclick="scrollToSection('actions')">+ Book / Close Deal</button>
-        <button class="btn btn-outline" onclick="scrollToSection('deals')">View Deals</button>
-        <button class="btn btn-outline" onclick="scrollToSection('agents')">View Agents</button>
-        <button class="btn btn-outline" onclick="drainOutbox()">🔄 Drain Outbox</button>
-      </div>
-
-      <!-- Statistics Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-head">Total Deals</div>
-          <div class="stat-val" id="statDealsCount">—</div>
-          <div class="stat-desc">Booked and closed deals</div>
+      <!-- CRM Workspace Header Banner -->
+      <div class="employee-banner">
+        <div>
+          <div class="banner-tag">CRM WORKSPACE</div>
+          <div class="banner-name" id="bannerCrmName">Good Afternoon, GOKUL</div>
+          <div class="banner-meta" id="bannerCrmMeta">Engineering | Software Architect | Thu, Aug 20</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-head">Closed Deals</div>
-          <div class="stat-val" style="color:var(--success)" id="statClosedCount">—</div>
-          <div class="stat-desc">Closed won status</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head">Total Agents</div>
-          <div class="stat-val" style="color:var(--accent-blue)" id="statAgentsCount">—</div>
-          <div class="stat-desc">Registered SalesFlow agents</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head">Pending Outbox Events</div>
-          <div class="stat-val" style="color:var(--warning)" id="statPendingCount">—</div>
-          <div class="stat-desc">Awaiting HRMS delivery</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head">Successful Deliveries</div>
-          <div class="stat-val" style="color:var(--success)" id="statDeliveredCount">—</div>
-          <div class="stat-desc">Delivered to HRMS API</div>
+        <div class="banner-stats">
+          <div class="stat-pill">
+            <div class="num" id="bannerOpenDeals">0</div>
+            <div class="lbl">Open Deals</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num" id="bannerAgents">0</div>
+            <div class="lbl">Active Agents</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num" id="bannerPending">0</div>
+            <div class="lbl">Pending Events</div>
+          </div>
         </div>
       </div>
 
-      <!-- Quick Actions / Deal Form -->
-      <div class="card-panel" id="actions">
-        <div class="card-panel-header">
-          <h2 class="card-panel-title">⚡ Submit Deal Event</h2>
+      <!-- 6 Quick Action Cards -->
+      <div class="quick-grid">
+        <div class="quick-card" onclick="openModal('dealModal')">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-plus"></i></div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Create Deal</div>
+            <div class="card-status">Book or Close</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="scrollToSection('deals')">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-tag"></i></div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">View Deals</div>
+            <div class="card-status">All recorded deals</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="scrollToSection('agents')">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-user"></i></div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Manage Agents</div>
+            <div class="card-status">Registered roster</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="scrollToSection('pipeline')">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Pipeline</div>
+            <div class="card-status">Deal progression</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="scrollToSection('outbox')">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Outbox</div>
+            <div class="card-status">HRMS queue</div>
+          </div>
+        </div>
+
+        <div class="quick-card" onclick="scrollToSection('reports')">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="card-arrow">→</div>
+          </div>
+          <div>
+            <div class="card-title">Reports</div>
+            <div class="card-status">Sales overview</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Statistics Cards -->
+      <div class="stats-grid" data-section="dashboard">
+        <div class="stat-card-item">
+          <div class="stat-card-lbl">Total Deals</div>
+          <div class="stat-card-val" id="statDealsCount">—</div>
+          <div class="stat-card-sub">All deal records</div>
+        </div>
+        <div class="stat-card-item">
+          <div class="stat-card-lbl">Closed Deals</div>
+          <div class="stat-card-val" style="color:var(--success)" id="statClosedCount">—</div>
+          <div class="stat-card-sub">Closed won status</div>
+        </div>
+        <div class="stat-card-item">
+          <div class="stat-card-lbl">Total Agents</div>
+          <div class="stat-card-val" style="color:var(--primary)" id="statAgentsCount">—</div>
+          <div class="stat-card-sub">SalesFlow agent list</div>
+        </div>
+        <div class="stat-card-item">
+          <div class="stat-card-lbl">Pending Outbox Events</div>
+          <div class="stat-card-val" style="color:var(--warning)" id="statPendingCount">—</div>
+          <div class="stat-card-sub">Queued for HRMS</div>
+        </div>
+        <div class="stat-card-item">
+          <div class="stat-card-lbl">Successful Deliveries</div>
+          <div class="stat-card-val" style="color:var(--success)" id="statDeliveredCount">—</div>
+          <div class="stat-card-sub">HRMS REST delivered</div>
+        </div>
+      </div>
+
+      <!-- Deal Action Form Panel -->
+      <div class="card-panel" id="actions" data-section="deals">
+        <div class="card-head">
+          <div>
+            <div class="card-tag">QUICK ACTION</div>
+            <div class="card-title-lg">Submit Deal Event</div>
+          </div>
+          <button class="btn-secondary" onclick="drainOutbox()"><i class="fa-solid fa-rotate"></i> Drain Outbox</button>
         </div>
         <div class="form-grid">
           <div class="form-group">
             <label>Deal ID</label>
-            <input class="form-input" id="inpDeal" placeholder="e.g. D-5010" />
+            <input class="form-control" id="inpDeal" placeholder="e.g. D-5010" />
           </div>
           <div class="form-group">
             <label>Agent</label>
-            <select class="form-input" id="inpAgent"></select>
+            <select class="form-control" id="inpAgent"></select>
           </div>
           <div class="form-group">
             <label>Amount (AED)</label>
-            <input class="form-input" id="inpAmount" type="number" placeholder="1200000" />
+            <input class="form-control" id="inpAmount" type="number" placeholder="1200000" />
           </div>
         </div>
         <div style="display:flex; gap:0.75rem; margin-top:0.5rem;">
-          <button class="btn btn-outline" onclick="submitDeal('book')">Book Deal</button>
-          <button class="btn btn-blue" onclick="submitDeal('close')">Close Deal (won)</button>
+          <button class="btn-secondary" onclick="submitDeal('book')">Book Deal</button>
+          <button class="btn-primary" style="width:auto;" onclick="submitDeal('close')">Close Deal (Won)</button>
         </div>
         <div class="result-box" id="resultBox"></div>
       </div>
 
+      <!-- Pipeline Intelligence Section -->
+      <div class="card-panel" id="analytics" data-section="reports">
+        <div class="card-head">
+          <div>
+            <div class="card-tag">REVENUE INTELLIGENCE</div>
+            <div class="card-title-lg">Pipeline & Commission Analytics</div>
+          </div>
+          <span class="status-badge green" id="anaConvBadge">0% Win Rate</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+          <div style="background:var(--secondary-bg); padding:0.9rem; border-radius:8px; border:1px solid var(--border-color);">
+            <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Booked Pipeline</div>
+            <div style="font-size:1.25rem; font-weight:800; color:var(--warning);" id="anaBookedVal">AED 0</div>
+          </div>
+          <div style="background:var(--secondary-bg); padding:0.9rem; border-radius:8px; border:1px solid var(--border-color);">
+            <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Closed Won Revenue</div>
+            <div style="font-size:1.25rem; font-weight:800; color:var(--success);" id="anaWonVal">AED 0</div>
+          </div>
+          <div style="background:var(--secondary-bg); padding:0.9rem; border-radius:8px; border:1px solid var(--border-color);">
+            <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Est. Commissions (1.5%)</div>
+            <div style="font-size:1.25rem; font-weight:800; color:var(--primary);" id="anaCommVal">AED 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal Pipeline Section -->
+      <div class="card-panel" id="pipeline" data-section="pipeline">
+        <div class="card-head">
+          <div>
+            <div class="card-tag">DEAL PIPELINE</div>
+            <div class="card-title-lg">Progression Stages</div>
+          </div>
+        </div>
+        <div class="pipeline-grid">
+          <div class="pipeline-col">
+            <div class="pipeline-head"><span>New</span> <span id="pipNewCount">0</span></div>
+            <div id="pipNewList" style="font-size:0.78rem; color:var(--text-muted);">No deals</div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-head"><span>Qualified</span> <span id="pipQualCount">0</span></div>
+            <div id="pipQualList" style="font-size:0.78rem; color:var(--text-muted);">No deals</div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-head"><span>Booked</span> <span id="pipBookCount">0</span></div>
+            <div id="pipBookList" style="font-size:0.78rem; color:var(--text-muted);">No deals</div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-head"><span>Negotiation</span> <span id="pipNegCount">0</span></div>
+            <div id="pipNegList" style="font-size:0.78rem; color:var(--text-muted);">No deals</div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-head"><span>Closed Won</span> <span id="pipClosedCount">0</span></div>
+            <div id="pipClosedList" style="font-size:0.78rem; color:var(--text-muted);">No deals</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Two Column Layout: Agents & Deals -->
       <div class="dashboard-two-col">
-        <!-- Agents Overview -->
-        <div class="card-panel" id="agents">
-          <div class="card-panel-header">
-            <h2 class="card-panel-title">👤 Registered Agents</h2>
+        <!-- Registered Agents -->
+        <div class="card-panel" id="agents" data-section="agents">
+          <div class="card-head">
+            <div>
+              <div class="card-tag">AGENTS</div>
+              <div class="card-title-lg">Agent Performance</div>
+            </div>
           </div>
           <div class="table-responsive">
             <table>
@@ -627,16 +1185,19 @@
                 </tr>
               </thead>
               <tbody id="agentsTbody">
-                <tr><td colspan="2" style="text-align:center; color:var(--text-secondary)">Loading...</td></tr>
+                <tr><td colspan="2" style="text-align:center; color:var(--text-muted)">Loading...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Deals Overview -->
-        <div class="card-panel" id="deals">
-          <div class="card-panel-header">
-            <h2 class="card-panel-title">🏷️ Recent Deals Overview</h2>
+        <!-- Recent Deals -->
+        <div class="card-panel" id="deals" data-section="deals">
+          <div class="card-head">
+            <div>
+              <div class="card-tag">RECENT DEALS</div>
+              <div class="card-title-lg">Deals Overview</div>
+            </div>
           </div>
           <div class="table-responsive">
             <table>
@@ -649,18 +1210,21 @@
                 </tr>
               </thead>
               <tbody id="dealsTbody">
-                <tr><td colspan="4" style="text-align:center; color:var(--text-secondary)">Loading...</td></tr>
+                <tr><td colspan="4" style="text-align:center; color:var(--text-muted)">Loading...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- Outbox Status -->
-      <div class="card-panel" id="outbox">
-        <div class="card-panel-header">
-          <h2 class="card-panel-title">📤 Event Outbox Queue</h2>
-          <button class="btn btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="drainOutbox()">Drain Outbox Now</button>
+      <!-- Outbox Queue Section -->
+      <div class="card-panel" id="outbox" data-section="outbox">
+        <div class="card-head">
+          <div>
+            <div class="card-tag">EVENT OUTBOX</div>
+            <div class="card-title-lg">Queue & Retries</div>
+          </div>
+          <button class="btn-secondary" style="padding:4px 10px; font-size:0.78rem;" onclick="drainOutbox()">Drain Outbox Now</button>
         </div>
         <div class="table-responsive">
           <table>
@@ -669,12 +1233,12 @@
                 <th>Event ID</th>
                 <th>Deal ID</th>
                 <th>Agent</th>
-                <th>Delivery Status</th>
+                <th>Status</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="outboxTbody">
-              <tr><td colspan="5" style="text-align:center; color:var(--text-secondary)">Loading...</td></tr>
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted)">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -683,64 +1247,389 @@
     </main>
   </div>
 
+  <!-- Create Deal Modal -->
+  <div class="modal-overlay" id="dealModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">Create / Submit Deal Event</div>
+        <button class="modal-close" onclick="closeModal('dealModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Deal ID</label>
+            <input class="form-control" id="modalInpDeal" placeholder="e.g. D-5010" />
+          </div>
+          <div class="form-group">
+            <label>Agent</label>
+            <select class="form-control" id="modalInpAgent"></select>
+          </div>
+          <div class="form-group full">
+            <label>Amount (AED)</label>
+            <input class="form-control" id="modalInpAmount" type="number" placeholder="1200000" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="modalSubmitDeal('book')">Book Deal</button>
+        <button class="btn-primary" style="width:auto;" onclick="modalSubmitDeal('close')">Close Deal (Won)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Profile Settings</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Manage your digital workspace identity, credentials, and records.</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('profileModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="profile-layout">
+          <!-- Left Sidebar -->
+          <div class="profile-sidebar">
+            <div class="user-mini-card">
+              <div class="user-mini-avatar">GK</div>
+              <div style="font-weight:800; font-size:0.95rem;" id="profName">GOKUL</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);" id="profRole">Senior Full Stack Engineer</div>
+              <div style="font-size:0.72rem; font-weight:700; color:var(--primary); margin-top:8px;">Profile Completion: <span id="profPct">46%</span></div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="profFill"></div></div>
+            </div>
+
+            <div class="tab-nav">
+              <button class="tab-btn active" onclick="switchTab('personalTab')">Personal Info</button>
+              <button class="tab-btn" onclick="switchTab('jobTab')">Workspace & Job</button>
+              <button class="tab-btn" onclick="switchTab('identityTab')">Identity & Regulatory</button>
+              <button class="tab-btn" onclick="switchTab('bankTab')">Bank Account</button>
+              <button class="tab-btn" onclick="switchTab('docsTab')">Documents & Files</button>
+              <button class="tab-btn" onclick="switchTab('notifyTab')">Notifications</button>
+            </div>
+          </div>
+
+          <!-- Tab Content -->
+          <div>
+            <!-- Personal Info -->
+            <div id="personalTab" class="tab-content">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.25rem;">Personal Profile</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Update your birth details, gender identity, and location information.</div>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>Email Address</label>
+                  <input type="email" class="form-control" id="pEmail" value="employee1@lyka.local" />
+                </div>
+                <div class="form-group">
+                  <label>Date of Birth</label>
+                  <input type="text" class="form-control" id="pDob" value="30/01/2005" />
+                </div>
+                <div class="form-group">
+                  <label>Gender</label>
+                  <input type="text" class="form-control" id="pGender" value="Male" />
+                </div>
+                <div class="form-group full">
+                  <label>Permanent Address</label>
+                  <input type="text" class="form-control" id="pAddress" value="Building 4, Business Bay, Dubai, UAE" />
+                </div>
+                <div class="form-group full">
+                  <label>Bio / Notes</label>
+                  <textarea class="form-control" id="pBio" rows="3">Junior Design Engineer passionate about user experience and responsive architecture.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Workspace & Job -->
+            <div id="jobTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Workspace & Job Details</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Employee ID</label>
+                  <input type="text" class="form-control" value="E-101" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Department</label>
+                  <input type="text" class="form-control" value="Designteam" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Designation</label>
+                  <input type="text" class="form-control" value="Junior Design Engineer" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Joining Date</label>
+                  <input type="text" class="form-control" value="15/01/2024" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Employment Type</label>
+                  <input type="text" class="form-control" value="Full Time" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Reporting Manager</label>
+                  <input type="text" class="form-control" value="Ravi Kumar" readonly />
+                </div>
+              </div>
+            </div>
+
+            <!-- Identity & Regulatory -->
+            <div id="identityTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Identity & Regulatory Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Government ID</label>
+                  <input type="text" class="form-control" value="AE-784-2024-998811" readonly />
+                </div>
+                <div class="form-group">
+                  <label>PAN / Tax ID</label>
+                  <input type="text" class="form-control" value="TAX-UAE-990812" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Aadhaar / National ID</label>
+                  <input type="text" class="form-control" value="784-1995-1234567-1" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Blood Group</label>
+                  <input type="text" class="form-control" value="O+" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Bank Account -->
+            <div id="bankTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Bank Account Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Account Holder Name</label>
+                  <input type="text" class="form-control" value="Mathew Jacob" />
+                </div>
+                <div class="form-group">
+                  <label>Bank Name</label>
+                  <input type="text" class="form-control" value="Emirates NBD" />
+                </div>
+                <div class="form-group">
+                  <label>Account Number</label>
+                  <input type="text" class="form-control" value="XXXX XXXX 1234" readonly />
+                </div>
+                <div class="form-group">
+                  <label>IFSC / SWIFT</label>
+                  <input type="text" class="form-control" value="EBILAEADXXX" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Documents & Files -->
+            <div id="docsTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Documents & Files</div>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div class="checklist-item">
+                  <span><i class="fa-solid fa-file"></i> Resume_Mathew_Jacob.pdf</span>
+                  <span class="status-badge green">Verified</span>
+                </div>
+                <div class="checklist-item">
+                  <span>🆔 National_ID_Proof.pdf</span>
+                  <span class="status-badge green">Verified</span>
+                </div>
+                <div class="checklist-item">
+                  <span><i class="fa-solid fa-file-pen"></i> Employment_Agreement.pdf</span>
+                  <span class="status-badge green">Signed</span>
+                </div>
+                <button class="btn-secondary" style="margin-top: 8px;">+ Upload New Document</button>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="notifyTab" class="tab-content" style="display:none;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Email Notification Preferences</div>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefEmail" checked> Enable Email Notifications
+                </label>
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefTask" checked> Task Assignments
+                </label>
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefLeave" checked> Leave Updates
+                </label>
+                <label style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="prefCrm" checked> CRM Commissions
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <button class="btn-secondary" onclick="alert('Password reset link sent to your corporate email!')">Change Password</button>
+          <button class="btn-secondary" onclick="openModal('salaryModal')">Salary Slip</button>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn-secondary" onclick="closeModal('profileModal')">Close</button>
+          <button class="btn-primary" style="width:auto;" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Modals -->
+  <!-- Attendance Modal -->
+  <div id="toastContainer" style="position:fixed; bottom:20px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:8px;"></div>
+
   <script>
-    const API = 'http://127.0.0.1:5000';
+    const API = '';
+    const SSO_USER = {{ sso_user | tojson | safe if sso_user else 'null' }};
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? '#FEE2E2' : type === 'info' ? '#EDE9FE' : '#D1FAE5';
+      const fg = type === 'error' ? '#991B1B' : type === 'info' ? '#5B21B6' : '#065F46';
+      const border = type === 'error' ? '#EF4444' : type === 'info' ? '#7C3AED' : '#10B981';
+      toast.style.cssText = `background:${bg}; color:${fg}; border-left:4px solid ${border}; padding:10px 16px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.12); font-size:0.85rem; font-weight:600; max-width:360px; transition:opacity 0.3s;`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function toggleServiceSwitcher(e) {
+      if(e) e.stopPropagation();
+      document.getElementById('serviceSwitcherMenu').classList.toggle('show');
+    }
+
+    document.addEventListener('click', function(e) {
+      const serviceMenu = document.getElementById('serviceSwitcherMenu');
+      if (serviceMenu && !e.target.closest('.service-switcher-dropdown')) {
+        serviceMenu.classList.remove('show', 'active');
+      }
+      const roleMenu = document.getElementById('roleSwitcherMenu');
+      if (roleMenu && !e.target.closest('.role-switcher-dropdown')) {
+        roleMenu.classList.remove('show', 'active');
+      }
+    });
 
     async function loadCRMData() {
       try {
-        // Agents
-        const agRes = await fetch(`${API}/api/agents`);
+        function getWish() {
+          const hour = new Date().getHours();
+          if (hour < 12) return 'Good Morning';
+          if (hour < 17) return 'Good Afternoon';
+          return 'Good Evening';
+        }
+
+        const realTimeWish = getWish();
+        const realTimeDate = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+        const bannerNameEl = document.getElementById('bannerCrmName');
+        const bannerMetaEl = document.getElementById('bannerCrmMeta');
+        if (bannerNameEl) bannerNameEl.textContent = `${realTimeWish}, ${currentUser ? currentUser.username : 'Sales'}`;
+        if (bannerMetaEl) bannerMetaEl.textContent = `SalesFlow CRM | ${(ALL_ROLES_META[currentUser?.active_role]?.title || 'Sales')} | ${realTimeDate}`;
+
+        const [agRes, dlRes, obRes, anRes] = await Promise.all([
+          fetch(`${API}/api/agents`),
+          fetch(`${API}/api/deals`),
+          fetch(`${API}/api/outbox`),
+          fetch(`${API}/api/analytics`)
+        ]);
+
+        if (anRes.ok) {
+          const ana = await anRes.json();
+          const bookedEl = document.getElementById('anaBookedVal');
+          const wonEl = document.getElementById('anaWonVal');
+          const commEl = document.getElementById('anaCommVal');
+          const convEl = document.getElementById('anaConvBadge');
+          if (bookedEl) bookedEl.textContent = `AED ${Number(ana.pipeline_booked_aed || 0).toLocaleString()}`;
+          if (wonEl) wonEl.textContent = `AED ${Number(ana.closed_won_aed || 0).toLocaleString()}`;
+          if (commEl) commEl.textContent = `AED ${Number(ana.estimated_commission_aed || 0).toLocaleString()}`;
+          if (convEl) convEl.textContent = `${ana.conversion_rate_pct || 0}% Win Rate`;
+        }
+
         const agents = await agRes.json();
         document.getElementById('statAgentsCount').textContent = agents.length;
-        
+        document.getElementById('bannerAgents').textContent = agents.length;
+
         const agentSel = document.getElementById('inpAgent');
-        agentSel.innerHTML = agents.map(a => `<option value="${a.id}">${a.id} — ${a.name}</option>`).join('');
+        const modalAgentSel = document.getElementById('modalInpAgent');
+        const opts = agents.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.id)} — ${escapeHtml(a.name)}</option>`).join('');
+        agentSel.innerHTML = opts;
+        if (modalAgentSel) modalAgentSel.innerHTML = opts;
 
-        document.getElementById('agentsTbody').innerHTML = agents.map(a => `
+        document.getElementById('agentsTbody').innerHTML = agents.length ? agents.map(a => `
           <tr>
-            <td><strong style="color:var(--accent-blue);">${a.id}</strong></td>
-            <td>${a.name}</td>
+            <td><strong style="color:var(--primary);">${escapeHtml(a.id)}</strong></td>
+            <td>${escapeHtml(a.name)}</td>
           </tr>
-        `).join('');
+        `).join('') : '<tr><td colspan="2" style="text-align:center;">No agents registered</td></tr>';
 
-        // Deals
-        const dlRes = await fetch(`${API}/api/deals`);
         const deals = await dlRes.json();
         document.getElementById('statDealsCount').textContent = deals.length;
         const closedCount = deals.filter(d => d.status === 'closed_won').length;
+        const bookedCount = deals.filter(d => d.status === 'booked').length;
+
         document.getElementById('statClosedCount').textContent = closedCount;
+        document.getElementById('bannerOpenDeals').textContent = bookedCount;
 
         document.getElementById('dealsTbody').innerHTML = deals.length ? deals.slice(-8).reverse().map(d => `
           <tr>
-            <td><code>${d.id}</code></td>
-            <td>${d.agent_id}</td>
+            <td><code>${escapeHtml(d.id)}</code></td>
+            <td><strong style="color:var(--primary);">${escapeHtml(d.agent_id)}</strong></td>
             <td><strong>${Number(d.amount_aed || 0).toLocaleString()}</strong></td>
             <td>
-              <span class="status-badge ${d.status === 'closed_won' ? 'green' : 'amber'}">${d.status}</span>
+              <span class="status-badge ${d.status === 'closed_won' ? 'green' : 'orange'}">${escapeHtml(d.status)}</span>
             </td>
           </tr>
         `).join('') : '<tr><td colspan="4" style="text-align:center;">No deals recorded</td></tr>';
 
-        // Outbox
-        const obRes = await fetch(`${API}/api/outbox`);
+        document.getElementById('pipBookCount').textContent = bookedCount;
+        document.getElementById('pipClosedCount').textContent = closedCount;
+
+        document.getElementById('pipBookList').innerHTML = deals.filter(d => d.status === 'booked').map(d => `
+          <div style="background:var(--card-bg); padding:6px 8px; border-radius:6px; margin-bottom:4px; border:1px solid var(--border-color);">
+            <strong>${escapeHtml(d.id)}</strong> · AED ${Number(d.amount_aed).toLocaleString()}
+          </div>
+        `).join('') || '<div style="font-size:0.75rem; color:var(--text-muted)">None</div>';
+
+        document.getElementById('pipClosedList').innerHTML = deals.filter(d => d.status === 'closed_won').map(d => `
+          <div style="background:var(--card-bg); padding:6px 8px; border-radius:6px; margin-bottom:4px; border:1px solid var(--border-color);">
+            <strong>${escapeHtml(d.id)}</strong> · AED ${Number(d.amount_aed).toLocaleString()}
+          </div>
+        `).join('') || '<div style="font-size:0.75rem; color:var(--text-muted)">None</div>';
+
         const outbox = await obRes.json();
         const pending = outbox.filter(e => e.status === 'pending').length;
         const delivered = outbox.filter(e => e.status === 'delivered').length;
 
         document.getElementById('statPendingCount').textContent = pending;
+        document.getElementById('bannerPending').textContent = pending;
         document.getElementById('statDeliveredCount').textContent = delivered;
 
-        document.getElementById('outboxTbody').innerHTML = outbox.length ? outbox.slice(-8).reverse().map(e => `
+        document.getElementById('outboxTbody').innerHTML = outbox.length ? outbox.slice(-8).reverse().map(e => {
+          const dealId = e.deal_id || (e.payload && e.payload.deal_id) || '—';
+          const agentId = e.agent_id || (e.payload && e.payload.agent_id) || '—';
+          return `
           <tr>
-            <td><code style="font-size:0.78rem">${e.event_id}</code></td>
-            <td>${e.deal_id || '—'}</td>
-            <td>${e.agent_id || '—'}</td>
+            <td><code style="font-size:0.78rem">${escapeHtml(e.event_id)}</code></td>
+            <td>${escapeHtml(dealId)}</td>
+            <td>${escapeHtml(agentId)}</td>
             <td>
-              <span class="status-badge ${e.status === 'delivered' ? 'green' : e.status === 'pending' ? 'amber' : 'red'}">${e.status}</span>
+              <span class="status-badge ${e.status === 'delivered' ? 'green' : e.status === 'pending' ? 'orange' : 'red'}">${escapeHtml(e.status)}</span>
             </td>
-            <td><button class="btn btn-outline" style="padding:2px 8px; font-size:0.72rem" onclick="drainOutbox()">Drain</button></td>
+            <td><button class="btn-secondary" style="padding:2px 8px; font-size:0.72rem" onclick="drainOutbox()">Drain</button></td>
           </tr>
-        `).join('') : '<tr><td colspan="5" style="text-align:center;">Outbox is empty</td></tr>';
+        `;}).join('') : '<tr><td colspan="5" style="text-align:center;">Outbox is empty</td></tr>';
 
       } catch (e) {
         console.error('Failed to fetch CRM data:', e);
@@ -750,23 +1639,53 @@
     async function submitDeal(type) {
       const deal = document.getElementById('inpDeal').value.trim();
       const agent = document.getElementById('inpAgent').value;
-      const amount = document.getElementById('inpAmount').value;
+      const amount = parseFloat(document.getElementById('inpAmount').value);
 
-      if (!deal || !amount) {
-        alert('Please enter Deal ID and Amount.');
+      if (!deal || isNaN(amount) || amount <= 0) {
+        showToast('Please enter a valid Deal ID and positive Amount.', 'error');
         return;
       }
 
-      const r = await fetch(`${API}/api/deals/${deal}/${type}`, {
+      const r = await fetch(`${API}/api/deals/${encodeURIComponent(deal)}/${type}`, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ agent_id: agent, amount_aed: parseFloat(amount) })
+        body: JSON.stringify({ agent_id: agent, amount_aed: amount })
       });
 
       const res = await r.json();
       const box = document.getElementById('resultBox');
       box.style.display = 'block';
       box.textContent = JSON.stringify(res, null, 2);
+      if (!r.ok) {
+        showToast(res.reason || res.error || 'Deal action failed', 'error');
+      } else {
+        showToast(res.message || 'Deal event processed');
+      }
+      loadCRMData();
+    }
+
+    async function modalSubmitDeal(type) {
+      const deal = document.getElementById('modalInpDeal').value.trim();
+      const agent = document.getElementById('modalInpAgent').value;
+      const amount = parseFloat(document.getElementById('modalInpAmount').value);
+
+      if (!deal || isNaN(amount) || amount <= 0) {
+        showToast('Please enter a valid Deal ID and positive Amount.', 'error');
+        return;
+      }
+
+      const r = await fetch(`${API}/api/deals/${encodeURIComponent(deal)}/${type}`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ agent_id: agent, amount_aed: amount })
+      });
+      const res = await r.json();
+      if (!r.ok) {
+        showToast(res.reason || res.error || 'Deal action failed', 'error');
+        return;
+      }
+      showToast(res.message || 'Deal event processed');
+      closeModal('dealModal');
       loadCRMData();
     }
 
@@ -776,7 +1695,24 @@
       const box = document.getElementById('resultBox');
       box.style.display = 'block';
       box.textContent = JSON.stringify(res, null, 2);
+      showToast(`Outbox drain: ${res.delivered || 0} delivered, ${res.failed || 0} failed`, res.failed ? 'info' : 'success');
       loadCRMData();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function switchNav(name) {
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      if (window.event && window.event.target) {
+        const link = window.event.target.closest('.nav-link');
+        if (link) link.classList.add('active');
+      }
     }
 
     function toggleSidebar() {
@@ -787,6 +1723,245 @@
       document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
     }
 
+    const ALL_ROLES_META = {
+      'ADMIN': { name: 'Admin', icon: '<i class="fa-solid fa-crown"></i>', title: 'System Administrator' },
+      'HR': { name: 'HR', icon: '<i class="fa-solid fa-users"></i>', title: 'HR Director' },
+      'MANAGER': { name: 'Manager', icon: '<i class="fa-solid fa-chart-line"></i>', title: 'Engineering Lead' },
+      'EMPLOYEE': { name: 'Employee', icon: '<i class="fa-solid fa-user"></i>', title: 'Software Engineer' },
+      'SALES': { name: 'Sales / CRM', icon: '<i class="fa-solid fa-briefcase"></i>', title: 'Senior Sales Manager' },
+      'CLIENT': { name: 'Client Portal', icon: '<i class="fa-solid fa-folder"></i>', title: 'Client Representative' }
+    };
+
+    let currentUser = null;
+
+    function initRoleSystem() {
+      if (SSO_USER && SSO_USER.id) {
+        localStorage.setItem('user_id', SSO_USER.id);
+        localStorage.setItem('user_role', SSO_USER.active_role || 'SALES');
+        localStorage.setItem('user_email', SSO_USER.email || '');
+        localStorage.setItem('user_name', SSO_USER.username || '');
+        localStorage.setItem('user_roles', JSON.stringify(SSO_USER.authorized_roles || ['SALES']));
+      }
+
+      const userId = localStorage.getItem('user_id');
+      if (!userId) {
+          window.location.href = '{{ hrms_url }}/login';
+          return;
+      }
+
+      let roles = [];
+      try {
+          roles = JSON.parse(localStorage.getItem('user_roles') || '[]');
+      } catch(e) {
+          roles = ['SALES'];
+      }
+
+      currentUser = {
+          id: userId,
+          username: localStorage.getItem('user_name'),
+          active_role: localStorage.getItem('user_role') || 'SALES',
+          email: localStorage.getItem('user_email'),
+          authorized_roles: roles
+      };
+
+      const nameElem = document.querySelector('.user-name');
+      if (nameElem && currentUser.username) nameElem.textContent = currentUser.username;
+
+      const initialsElem = document.querySelector('.avatar-circle');
+      if (initialsElem && currentUser.username) {
+          const names = currentUser.username.split(' ');
+          initialsElem.textContent = (names[0][0] + (names[1] ? names[1][0] : '')).toUpperCase();
+      }
+
+      renderRoleSwitcher();
+      applyActiveRolePermissions();
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = '/logout';
+    }
+
+    function toggleRoleSwitcher(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('roleSwitcherMenu');
+      menu.classList.toggle('active');
+    }
+
+    function selectRoleWorkspace(role) {
+      if (!currentUser.authorized_roles.includes(role) && !currentUser.authorized_roles.includes('ADMIN')) {
+        showToast('Unauthorized: You do not possess access to the ' + role + ' workspace.', 'error');
+        return;
+      }
+
+      if (role !== 'SALES') {
+          window.location.href = '{{ hrms_url }}/';
+          return;
+      }
+
+      currentUser.active_role = role;
+      localStorage.setItem('user_role', role);
+      document.getElementById('roleSwitcherMenu').classList.remove('active', 'show');
+      renderRoleSwitcher();
+      applyActiveRolePermissions();
+    }
+
+    function renderRoleSwitcher() {
+      const activeMeta = ALL_ROLES_META[currentUser.active_role] || ALL_ROLES_META['SALES'];
+      const badgeIcon = document.getElementById('roleBadgeIcon');
+      const badgeText = document.getElementById('roleBadgeText');
+      if(badgeIcon) badgeIcon.innerHTML = activeMeta.icon;
+      if(badgeText) badgeText.textContent = activeMeta.name;
+
+      const menuContainer = document.getElementById('roleMenuItems');
+      if (!menuContainer) return;
+      menuContainer.innerHTML = '';
+
+      const switcherBtn = document.querySelector('.service-switcher-btn');
+      if (currentUser.authorized_roles.length <= 1 && !currentUser.authorized_roles.includes('ADMIN')) {
+          if (switcherBtn) switcherBtn.style.display = 'none';
+      } else {
+          if (switcherBtn) switcherBtn.style.display = 'flex';
+      }
+
+      currentUser.authorized_roles.forEach(role => {
+        const meta = ALL_ROLES_META[role];
+        if (!meta) return;
+        const item = document.createElement('div');
+        item.className = 'service-switcher-item' + (role === currentUser.active_role ? ' active' : '');
+        item.onclick = () => selectRoleWorkspace(role);
+        item.innerHTML = `<span style="font-size:1.1rem">${meta.icon}</span> <span>${escapeHtml(meta.name)}</span> ${role === currentUser.active_role ? '<span style="margin-left:auto; font-size:0.8rem"><i class="fa-solid fa-check"></i></span>' : ''}`;
+        menuContainer.appendChild(item);
+      });
+    }
+
+    function applyActiveRolePermissions() {
+      const role = currentUser.active_role;
+      const navLinks = document.querySelectorAll('.sidebar .nav-link');
+
+      const PERMITTED_NAV = {
+        'ADMIN': ['dashboard', 'deals', 'agents', 'customers', 'activities', 'tasks', 'pipeline', 'reports', 'outbox', 'settings'],
+        'SALES': ['dashboard', 'deals', 'agents', 'customers', 'activities', 'tasks', 'pipeline', 'reports', 'outbox', 'settings'],
+        'HR': ['dashboard', 'agents', 'tasks', 'reports', 'settings'],
+        'MANAGER': ['dashboard', 'deals', 'agents', 'tasks', 'reports'],
+        'EMPLOYEE': ['dashboard', 'tasks', 'settings'],
+        'CLIENT': ['dashboard', 'deals', 'settings']
+      };
+
+      const allowed = PERMITTED_NAV[role] || PERMITTED_NAV['SALES'];
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const sectionId = href.replace('#', '');
+        if (allowed.includes(sectionId) || role === 'ADMIN') {
+          link.style.display = 'flex';
+        } else {
+          link.style.display = 'none';
+        }
+      });
+
+      const dashboardWidgets = document.querySelectorAll('[data-section]');
+      dashboardWidgets.forEach(widget => {
+        const sectionId = widget.getAttribute('data-section');
+        if (allowed.includes(sectionId) || role === 'ADMIN') {
+          widget.style.display = '';
+        } else {
+          widget.style.display = 'none';
+        }
+      });
+
+      const metaElem = document.getElementById('bannerCrmMeta');
+      if (metaElem) {
+        const roleMeta = ALL_ROLES_META[role];
+        metaElem.textContent = `SalesFlow CRM | ${roleMeta ? roleMeta.title : 'Workspace'} | ${new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}`;
+      }
+    }
+
+    const origFetch = window.fetch;
+    window.fetch = function(url, options = {}) {
+      options.headers = options.headers || {};
+      if (currentUser) {
+        if (options.headers instanceof Headers) {
+          options.headers.set('X-User-Role', currentUser.active_role);
+          options.headers.set('X-User-Id', currentUser.id);
+        } else {
+          options.headers['X-User-Role'] = currentUser.active_role;
+          options.headers['X-User-Id'] = currentUser.id;
+        }
+      }
+      return origFetch(url, options);
+    };
+
+    window.addEventListener('click', () => {
+      const menu = document.getElementById('roleSwitcherMenu');
+      if (menu) menu.classList.remove('active');
+    });
+
+    const HRMS_API = '{{ hrms_url }}/api/workspace';
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).style.display = 'block';
+      if (window.event && window.event.target) window.event.target.classList.add('active');
+    }
+
+    async function loadAndOpenProfileModal() {
+      try {
+        const res = await origFetch(`${HRMS_API}/profile?employee_id=${encodeURIComponent(currentUser.id)}`, { credentials: 'include' });
+        const data = await res.json();
+
+        const pEmail = document.getElementById('pEmail');
+        const pDob = document.getElementById('pDob');
+        const pGender = document.getElementById('pGender');
+        const pAddress = document.getElementById('pAddress');
+        const pBio = document.getElementById('pBio');
+
+        if (pEmail) pEmail.value = currentUser.email || '';
+        if (pDob) pDob.value = data.dob || '';
+        if (pGender) pGender.value = data.gender || '';
+        if (pAddress) pAddress.value = data.permanent_address || '';
+        if (pBio) pBio.value = data.bio || '';
+
+        const profName = document.getElementById('profName');
+        const profRole = document.getElementById('profRole');
+        if (profName) profName.textContent = currentUser.username;
+        if (profRole) profRole.textContent = ALL_ROLES_META[currentUser.active_role]?.title || 'Sales';
+
+        const miniAvatar = document.querySelector('.user-mini-avatar');
+        const headerAvatar = document.querySelector('.avatar-circle');
+        if (miniAvatar && headerAvatar) miniAvatar.textContent = headerAvatar.textContent;
+      } catch (err) {
+        console.error('Failed to load profile', err);
+      }
+      openModal('profileModal');
+    }
+
+    async function saveProfile() {
+      const r = await origFetch(`${HRMS_API}/profile`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: {'Content-Type':'application/json', 'X-User-Id': currentUser.id},
+        body: JSON.stringify({
+          employee_id: currentUser.id,
+          email: document.getElementById('pEmail')?.value,
+          notification_preferences: {
+              email_notifications: document.getElementById('prefEmail')?.checked ?? true,
+              task_assignments: document.getElementById('prefTask')?.checked ?? true,
+              leave_updates: document.getElementById('prefLeave')?.checked ?? true,
+              crm_updates: document.getElementById('prefCrm')?.checked ?? true
+          }
+        })
+      });
+      if (r.ok) {
+        showToast('Profile settings saved successfully!');
+        closeModal('profileModal');
+      } else {
+        showToast('Unable to save profile settings', 'error');
+      }
+    }
+
+    initRoleSystem();
     loadCRMData();
     setInterval(loadCRMData, 10000);
   </script>

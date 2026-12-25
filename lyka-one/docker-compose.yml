@@ -3,13 +3,13 @@ version: "3.9"
 services:
   salesflow:
     build:
-      context: .
-      dockerfile: salesflow/Dockerfile
+      context: ./salesflow
+      dockerfile: Dockerfile
     ports:
       - "5000:5000"
     environment:
       - HRMS_URL=http://hrms:5001
-      - FLASK_ENV=production
+      - FLASK_DEBUG=0
     volumes:
       - salesflow_data:/app/data
     depends_on:
@@ -18,16 +18,17 @@ services:
 
   hrms:
     build:
-      context: .
-      dockerfile: hrms/Dockerfile
+      context: ./hrms
+      dockerfile: Dockerfile
     ports:
       - "5001:5001"
     environment:
       - SALESFLOW_URL=http://salesflow:5000
-      - FLASK_ENV=production
+      - FLASK_DEBUG=0
     volumes:
       - hrms_data:/app/data
     restart: unless-stopped
+
 
 volumes:
   salesflow_data:

@@ -13,8 +13,11 @@ def seed_agents():
     
     app = create_app()
     with app.app_context():
-        db.drop_all()
         db.create_all()
+        if Agent.query.first() is not None:
+            print("SalesFlow database already seeded. Skipping.")
+            return
+
         for a_data in agents:
             agent = Agent(**a_data)
             db.session.add(agent)

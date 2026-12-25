@@ -2,6 +2,7 @@ import uuid
 import json
 from datetime import datetime, timezone
 from salesflow.models import OutboxEvent, Agent
+from salesflow.database import db
 
 def create_deal_event(deal, event_type, custom_event_id=None, custom_occurred_at=None):
     event_id = custom_event_id or f"ev-{uuid.uuid4().hex[:8]}"
@@ -11,7 +12,7 @@ def create_deal_event(deal, event_type, custom_event_id=None, custom_occurred_at
         "event_id": event_id,
         "type": event_type,
         "agent_id": deal.agent_id,
-        "agent_name": deal.agent.name if deal.agent else Agent.query.get(deal.agent_id).name,
+        "agent_name": deal.agent.name if deal.agent else db.session.get(Agent, deal.agent_id).name,
         "deal_id": deal.id,
         "amount_aed": deal.amount_aed,
         "occurred_at": occurred_at

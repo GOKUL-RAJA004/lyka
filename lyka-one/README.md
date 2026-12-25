@@ -79,20 +79,28 @@ python -m pytest tests/
 ## API List
 
 **SalesFlow (Port 5000):**
+- `GET /health`
 - `GET /api/agents`
 - `GET /api/deals`
 - `POST /api/deals/<deal_id>/book`
 - `POST /api/deals/<deal_id>/close`
 - `GET /api/outbox`
 - `POST /api/outbox/drain`
+- `GET /api/analytics`
 
 **HRMS (Port 5001):**
+- `GET /health`
 - `GET /api/employees`
 - `GET /api/mappings`
 - `GET /api/commissions`
 - `GET /api/quarantine`
+- `POST /api/quarantine/<id>/resolve`
 - `GET /api/reconciliation`
 - `POST /api/events`
+- `GET /api/workspace/analytics`
+- `GET /api/workspace/reports`
+- `PUT /api/workspace/leaves/<id>/status`
+- `PUT /api/workspace/expenses/<id>/status`
 - `POST /_chaos/down`
 - `POST /_chaos/up`
 

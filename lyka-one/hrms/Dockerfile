@@ -1,16 +1,19 @@
-FROM python:3.11-slim
+FROM python:3.11.11-slim
 
 WORKDIR /app
 
 COPY requirements.txt .
+
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY hrms/ ./hrms/
+COPY . ./hrms/
 
 ENV PYTHONPATH=/app
-ENV FLASK_ENV=production
+ENV FLASK_DEBUG=0
+ENV DATA_DIR=/app/data
 
-RUN python -m hrms.seed
+RUN mkdir -p /app/data && python -m hrms.seed
 
 EXPOSE 5001
-CMD ["python", "-m", "hrms.app"]
+
+CMD ["sh", "-c", "gunicorn 'hrms.app:create_app()' --bind 0.0.0.0:${PORT:-5001} --workers 2"]

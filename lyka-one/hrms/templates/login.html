@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LYKA — Secure Login</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #7C3AED;
+      --primary-hover: #6D28D9;
+      --primary-light: #F3E8FF;
+      --secondary-bg: #F3F4F6;
+      --card-bg: #FFFFFF;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
+      --danger: #EF4444;
+      --danger-bg: #FEE2E2;
+      --card-radius: 8px;
+      --btn-radius: 6px;
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--secondary-bg);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .login-container {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 420px;
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem;
+      margin: 1rem;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .welcome-text {
+      margin-top: 1.5rem;
+    }
+    
+    .welcome-text h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+    
+    .welcome-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background-color: #F9FAFB;
+      border: 1px solid var(--border-color);
+      border-radius: var(--btn-radius);
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    
+    .form-control::placeholder {
+      color: #9CA3AF;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      font-size: 0.9rem;
+    }
+    
+    .toggle-password:hover {
+      color: var(--text-main);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .checkbox-wrapper input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checkbox-wrapper label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--btn-radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .error-alert {
+      background-color: var(--danger-bg);
+      border-left: 4px solid var(--danger);
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    .flex {
+      display: flex !important;
+    }
+    
+    .error-text {
+      font-size: 0.85rem;
+      color: #991B1B;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-header">
+      <div class="brand-logo">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#7C3AED"/>
+          <circle cx="20" cy="15" r="4" fill="#FFFFFF"/>
+          <path d="M 12 28 C 12 24 16 22 20 22 C 24 22 28 24 28 28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="9" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+          <path d="M 9 9 L 16 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+          <circle cx="31" cy="9" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+          <path d="M 31 9 L 24 13" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="brand-title-group">
+        <span class="brand-title">LYKA</span>
+        <span class="brand-subtitle">Enterprise Workspace Portal</span>
+      </div>
+      
+      <div class="welcome-text">
+        <h2>Welcome back</h2>
+        <p>Sign in to your workspace</p>
+      </div>
+    </div>
+
+    <div id="error-message" class="error-alert {% if error %}flex{% else %}hidden{% endif %}">
+      <i class="fa-solid fa-circle-exclamation" style="color: var(--danger)"></i>
+      <span id="error-text" class="error-text">{{ error or '' }}</span>
+    </div>
+
+    <form id="login-form" method="POST" action="/login">
+      <div class="form-group">
+        <label for="email">Work Email</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-envelope input-icon"></i>
+          <input type="email" id="email" name="email" class="form-control" placeholder="you@company.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+          <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">
+            <i id="toggle-password-icon" class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" id="remember">
+          <label for="remember">Remember me</label>
+        </div>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button type="submit" id="login-btn" class="btn-primary">
+        <span>Sign In <i class="fa-solid fa-arrow-right" style="margin-left: 4px;"></i></span>
+      </button>
+    </form>
+  </div>
+
+  <script>
+    function togglePasswordVisibility() {
+      const pwd = document.getElementById('password');
+      const icon = document.getElementById('toggle-password-icon');
+      if (pwd.type === 'password') {
+        pwd.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        pwd.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('login-btn');
+      const errorDiv = document.getElementById('error-message');
+      const errorText = document.getElementById('error-text');
+      
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Signing in...</span>';
+      btn.disabled = true;
+      errorDiv.classList.add('hidden');
+      errorDiv.classList.remove('flex');
+      errorDiv.style.display = 'none';
+
+      try {
+        const response = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          localStorage.setItem('user_id', data.user.id);
+          localStorage.setItem('user_role', data.user.active_role);
+          localStorage.setItem('user_email', data.user.email);
+          localStorage.setItem('user_name', data.user.username);
+          localStorage.setItem('user_roles', JSON.stringify(data.user.authorized_roles));
+          
+          window.location.href = data.redirect_url || '/';
+        } else {
+          errorText.textContent = data.error || 'Invalid email or password.';
+          errorDiv.classList.remove('hidden');
+          errorDiv.classList.add('flex');
+          errorDiv.style.display = 'flex';
+          
+          btn.innerHTML = '<span>Sign In <i class="fa-solid fa-arrow-right" style="margin-left: 4px;"></i></span>';
+          btn.disabled = false;
+        }
+      } catch (err) {
+        errorText.textContent = 'Network error. Please try again later.';
+        errorDiv.classList.remove('hidden');
+        errorDiv.classList.add('flex');
+        errorDiv.style.display = 'flex';
+        
+        btn.innerHTML = '<span>Sign In <i class="fa-solid fa-arrow-right" style="margin-left: 4px;"></i></span>';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
